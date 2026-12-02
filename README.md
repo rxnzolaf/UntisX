@@ -3,7 +3,7 @@
 # UntisX
 An alternative mobile client for the Untis timetable system.
 
-**Current version:** 6.0.0-beta03 (beta release)
+**Current version:** 6.0.0 (stable release)
 
 UntisX was originally forked from [BetterUntis](https://github.com/SapuSeven/BetterUntis) and is maintained independently by [rxnzolaf](https://github.com/rxnzolaf).
 
@@ -57,13 +57,12 @@ to potentially reuse them in other projects.
 
 ### UntisX
 
-#### v6.0.0-beta03
-- Updated application logo and icon assets.
+#### v6.0.0
+- Officially graduated out of beta to stable release v6.0.0.
 - Added one-tap "Add to calendar" feature for exams, Info Center events, and timetable lessons via system intent (no extra calendar permissions required).
 - Added support for custom subject display names / nicknames in calendar entries, timetable views, and detail dialogs.
-- Added localized German and English string resources for calendar event pre-filling.
-- Polished lesson/exam detail view dialog and Info Center exam list interactions.
-- Removed experimental widget support as it was non-functional/unreliable.
+- Improved holiday data loading and robust filtering for Untis profiles.
+- Updated application logo and branding assets.
 
 #### v6.0.0-beta02
 - Added full support for CUSTOM (offline) profiles with complete week view grid and lesson rendering.
@@ -85,7 +84,7 @@ Key changes in 6.0.0-beta01 include:
 
 ### Branch: master
 **master** is the only permanent branch of this repository and always contains the latest state of the project.
-Release tags (for example `6.0.0-beta03`) are created from **master**, which is also the base for all pull requests.
+Release tags (for example `6.0.0`) are created from **master**, which is also the base for all pull requests.
 
 ### Other branches
 Bigger features and experiments that require multiple commits should branch off **master** and merge back into it.
@@ -105,7 +104,7 @@ If you encounter a bug or issue in UntisX, please submit a report manually via [
 
 When opening an issue, please include:
 - A description of what happened and steps to reproduce the issue.
-- Your UntisX version (e.g., `6.0.0-beta03`) and Android version.
+- Your UntisX version (e.g., `6.0.0`) and Android version.
 - Device model.
 
 **Important:** Do not include personal data, credentials, or passwords in your bug report.

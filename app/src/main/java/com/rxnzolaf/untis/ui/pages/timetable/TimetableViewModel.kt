@@ -182,17 +182,39 @@ class TimetableViewModel @Inject constructor(
 		}
 
 		viewModelScope.launch {
-			delay(1000) // FIXME How can I get the currentUserData after it is initialized in masterDataRepository?
-			val holidays = (masterDataRepository.userData?.holidays ?: emptyList())
-				.map { holiday ->
-					Holiday(
-						title = holiday.name,
-						colorScheme = EventStyle.Transparent,
-						start = holiday.startDate!!,
-						end = holiday.endDate!!,
-					)
+			if (currentUser.apiHost == "custom" || currentUser.isCustom) {
+				userDao.getCustomHolidaysFlow(currentUser.id).collect { customList ->
+					val customHolidays = customList
+						.filter { java.time.temporal.ChronoUnit.DAYS.between(it.startDate, it.endDate) + 1 <= 70 }
+						.map { customHoliday ->
+							Holiday(
+								title = customHoliday.name,
+								colorScheme = EventStyle.Transparent,
+								start = customHoliday.startDate,
+								end = customHoliday.endDate,
+							)
+						}
+					_holidays.emit(customHolidays)
 				}
-			_holidays.emit(holidays)
+			} else {
+				userDao.getByIdWithDataFlow(currentUser.id).collect { userWithData ->
+					val untisHolidays = (userWithData?.holidays ?: emptyList())
+						.mapNotNull { holiday ->
+							if (holiday.startDate == null || holiday.endDate == null) null
+							else {
+								val length = java.time.temporal.ChronoUnit.DAYS.between(holiday.startDate, holiday.endDate) + 1
+								if (length <= 0 || length > 70) null
+								else Holiday(
+									title = holiday.name,
+									colorScheme = EventStyle.Transparent,
+									start = holiday.startDate,
+									end = holiday.endDate,
+								)
+							}
+						}
+					_holidays.emit(untisHolidays)
+				}
+			}
 		}
 
 		if (currentUser.apiHost == "custom" || currentUser.isCustom) {

@@ -475,4 +475,38 @@
 	<string name="calendar_desc_type">Type: %s</string>
 	<string name="calendar_desc_notes">Notes: %s</string>
 	<string name="calendar_desc_footer">Added from UntisX</string>
+
+	<!-- Holiday state -->
+	<plurals name="holiday_days_until_school">
+		<item quantity="one">%d day until school starts</item>
+		<item quantity="other">%d days until school starts</item>
+	</plurals>
+	<plurals name="holiday_starts_in_days">
+		<item quantity="one">Holidays start in %d day</item>
+		<item quantity="other">Holidays start in %d days</item>
+	</plurals>
+	<string name="holiday_day_x_of_y">Day %1$d of %2$d</string>
+	<string name="holiday_name_winter">Winter Break</string>
+	<string name="holiday_name_spring">Spring Break</string>
+	<string name="holiday_name_summer">Summer Break</string>
+	<string name="holiday_name_fall">Autumn Break</string>
+	<string name="holiday_name_default">Holidays</string>
+	<string name="holiday_first_school_day">First school day: %1$s at %2$s</string>
+	<string name="holiday_quick_answer">It\'s holiday time (%1$s)! %2$s, on %3$s at %4$s.</string>
+	<string name="holiday_show_grid_anyway">Show grid anyway</string>
+	<string name="holiday_quote_winter">Enjoy the winter break and stay cozy!</string>
+	<string name="holiday_quote_spring">Enjoy the spring break and warm days!</string>
+	<string name="holiday_quote_summer">Enjoy your summer break to the fullest!</string>
+	<string name="holiday_quote_fall">Enjoy the cozy autumn break!</string>
+	<string name="holiday_quote_neutral">Enjoy your break and relax well!</string>
+	<string name="custom_holidays_title">Custom Holidays</string>
+	<string name="custom_holidays_desc">Add custom holiday periods for offline profiles</string>
+	<string name="custom_holidays_add">Add Holiday</string>
+	<string name="custom_holidays_empty">No custom holidays added yet</string>
+	<string name="custom_holidays_name">Holiday Name</string>
+	<string name="custom_holidays_start_date">Start Date</string>
+	<string name="custom_holidays_end_date">End Date</string>
+	<string name="custom_holidays_error_name_empty">Holiday name cannot be empty</string>
+	<string name="custom_holidays_error_date_range">End date cannot be before start date</string>
+	<string name="custom_holidays_error_date_format">Invalid date format (YYYY-MM-DD)</string>
 </resources>

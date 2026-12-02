@@ -63,6 +63,9 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.ParentDataModifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import com.rxnzolaf.untis.domain.HolidayDetector
+import com.rxnzolaf.untis.domain.HolidayPeriod
+import com.rxnzolaf.untis.ui.common.holiday.HolidayCard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign

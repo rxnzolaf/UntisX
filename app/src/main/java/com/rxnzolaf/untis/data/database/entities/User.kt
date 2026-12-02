@@ -244,6 +244,22 @@ interface UserDao {
 	@Query("DELETE FROM custom_weekday_names WHERE userId = :userId")
 	suspend fun deleteAllCustomWeekdayNames(userId: Long)
 
+	// Custom Holidays
+	@Query("SELECT * FROM custom_holidays WHERE userId = :userId ORDER BY startDate ASC")
+	fun getCustomHolidaysFlow(userId: Long): Flow<List<CustomHolidayEntity>>
+
+	@Query("SELECT * FROM custom_holidays WHERE userId = :userId ORDER BY startDate ASC")
+	suspend fun getCustomHolidays(userId: Long): List<CustomHolidayEntity>
+
+	@Upsert
+	suspend fun upsertCustomHoliday(holiday: CustomHolidayEntity)
+
+	@Delete
+	suspend fun deleteCustomHoliday(holiday: CustomHolidayEntity)
+
+	@Query("DELETE FROM custom_holidays WHERE userId = :userId")
+	suspend fun deleteAllCustomHolidays(userId: Long)
+
 	@Insert
 	suspend fun insert(user: User): Long
 

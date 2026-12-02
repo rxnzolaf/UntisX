@@ -33,6 +33,7 @@ import com.rxnzolaf.untis.data.database.entities.CustomSubjectEntity
 import com.rxnzolaf.untis.data.database.entities.CustomTimeGridEntity
 import com.rxnzolaf.untis.data.database.entities.CustomSubjectNameEntity
 import com.rxnzolaf.untis.data.database.entities.CustomWeekdayNameEntity
+import com.rxnzolaf.untis.data.database.entities.CustomHolidayEntity
 import kotlinx.serialization.json.Json
 import java.time.LocalDate
 import java.time.LocalTime
@@ -49,8 +50,16 @@ val MIGRATION_16_17 = object : androidx.room.migration.Migration(16, 17) {
 	}
 }
 
+val MIGRATION_17_18 = object : androidx.room.migration.Migration(17, 18) {
+	override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+		db.execSQL(
+			"CREATE TABLE IF NOT EXISTS `custom_holidays` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `userId` INTEGER NOT NULL, `name` TEXT NOT NULL, `startDate` TEXT NOT NULL, `endDate` TEXT NOT NULL)"
+		)
+	}
+}
+
 @Database(
-	version = 17,
+	version = 18,
 	entities = [
 		User::class,
 		AbsenceReasonEntity::class,
@@ -74,6 +83,7 @@ val MIGRATION_16_17 = object : androidx.room.migration.Migration(16, 17) {
 		CustomTimeGridEntity::class,
 		CustomSubjectNameEntity::class,
 		CustomWeekdayNameEntity::class,
+		CustomHolidayEntity::class,
 	],
 	autoMigrations = [
 		AutoMigration(from = 8, to = 9),
@@ -84,7 +94,8 @@ val MIGRATION_16_17 = object : androidx.room.migration.Migration(16, 17) {
 		AutoMigration(from = 13, to = 14),
 		AutoMigration(from = 14, to = 15),
 		AutoMigration(from = 15, to = 16),
-		AutoMigration(from = 16, to = 17)
+		AutoMigration(from = 16, to = 17),
+		AutoMigration(from = 17, to = 18)
 	]
 )
 @TypeConverters(UserConverters::class)
@@ -105,7 +116,8 @@ abstract class UserDatabase : RoomDatabase() {
 				.addMigrations(
 					*MIGRATIONS_USER_LEGACY.toTypedArray(),
 					MIGRATION_USER_7_8,
-					MIGRATION_16_17
+					MIGRATION_16_17,
+					MIGRATION_17_18
 				)
 				.build()
 				INSTANCE = instance

@@ -28,6 +28,9 @@ import com.rxnzolaf.untis.ui.pages.settings.fragments.SettingsCategoryGeneral
 import com.rxnzolaf.untis.ui.pages.settings.fragments.SettingsCategoryNotifications
 import com.rxnzolaf.untis.ui.pages.settings.fragments.SettingsCategoryStyling
 import com.rxnzolaf.untis.ui.pages.settings.fragments.SettingsCategoryTimetable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.rxnzolaf.untis.data.repository.UserRepository
 import soup.compose.material.motion.animation.materialSharedAxisXIn
 import soup.compose.material.motion.animation.materialSharedAxisXOut
 
@@ -40,7 +43,11 @@ fun NavGraphBuilder.settingsNav(
 		popEnterTransition = { materialSharedAxisXIn(false, 30) },
 		popExitTransition = { slideOutHorizontally { it / 2 } + fadeOut() },
 	) {
-		SettingsScreen(navController = navController, title = null) {
+		SettingsScreen(navController = navController, title = null) { viewModel ->
+			val userState by viewModel.userRepository.userState.collectAsStateWithLifecycle()
+			val currentUser = (userState as? UserRepository.UserState.User)?.user
+			val isCustomUser = currentUser?.let { it.apiHost == "custom" || it.isCustom } == true
+
 			Spacer(modifier = Modifier.height(8.dp))
 
 			SettingsCategory(
@@ -95,6 +102,21 @@ fun NavGraphBuilder.settingsNav(
 				},
 				navController = navController
 			)
+
+			if (isCustomUser) {
+				SettingsCategory(
+					key = AppRoutes.Settings.CustomHolidays,
+					title = { Text(stringResource(id = R.string.custom_holidays_title)) },
+					summary = { Text(stringResource(id = R.string.custom_holidays_desc)) },
+					icon = {
+						Icon(
+							painter = painterResource(id = R.drawable.all_calendar),
+							contentDescription = null
+						)
+					},
+					navController = navController
+				)
+			}
 
 			SettingsCategory(
 				key = AppRoutes.Settings.Notifications,
@@ -156,6 +178,26 @@ fun NavGraphBuilder.settingsNav(
 			title = stringResource(id = R.string.custom_names_title)
 		) {
 			SettingsCategoryCustomNames()
+		}
+	}
+	composable<AppRoutes.Settings.CustomHolidays> {
+		SettingsScreen(
+			navController = navController,
+			title = stringResource(id = R.string.custom_holidays_title)
+		) { viewModel ->
+			val userState by viewModel.userRepository.userState.collectAsStateWithLifecycle()
+			val currentUser = (userState as? UserRepository.UserState.User)?.user
+			val isCustomUser = currentUser?.let { it.apiHost == "custom" || it.isCustom } == true
+
+			androidx.compose.runtime.LaunchedEffect(isCustomUser) {
+				if (!isCustomUser) {
+					navController.popBackStack()
+				}
+			}
+
+			if (isCustomUser) {
+				com.rxnzolaf.untis.ui.pages.settings.fragments.SettingsCategoryCustomHolidays()
+			}
 		}
 	}
 	composable<AppRoutes.Settings.Notifications> {

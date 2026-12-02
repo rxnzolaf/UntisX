@@ -453,4 +453,38 @@
     <string name="calendar_desc_type">Typ: %s</string>
     <string name="calendar_desc_notes">Notizen: %s</string>
     <string name="calendar_desc_footer">Hinzugefügt aus UntisX</string>
+
+    <!-- Holiday state -->
+    <plurals name="holiday_days_until_school">
+        <item quantity="one">%d Tag bis Schulbeginn</item>
+        <item quantity="other">%d Tage bis Schulbeginn</item>
+    </plurals>
+    <plurals name="holiday_starts_in_days">
+        <item quantity="one">Ferien beginnen in %d Tag</item>
+        <item quantity="other">Ferien beginnen in %d Tagen</item>
+    </plurals>
+    <string name="holiday_day_x_of_y">Tag %1$d von %2$d</string>
+    <string name="holiday_name_winter">Winterferien</string>
+    <string name="holiday_name_spring">Osterferien</string>
+    <string name="holiday_name_summer">Sommerferien</string>
+    <string name="holiday_name_fall">Herbstferien</string>
+    <string name="holiday_name_default">Ferien</string>
+    <string name="holiday_first_school_day">Erster Schultag: %1$s um %2$s Uhr</string>
+    <string name="holiday_quick_answer">Es sind Ferien (%1$s)! %2$s, am %3$s um %4$s Uhr.</string>
+    <string name="holiday_show_grid_anyway">Stundenplan trotzdem anzeigen</string>
+    <string name="holiday_quote_winter">Genieße die Winterferien und erhole dich gut!</string>
+    <string name="holiday_quote_spring">Genieße die Osterferien und schöne Frühlingstage!</string>
+    <string name="holiday_quote_summer">Genieße die Sommerferien in vollen Zügen!</string>
+    <string name="holiday_quote_fall">Genieße die Herbstferien und die bunte Jahreszeit!</string>
+    <string name="holiday_quote_neutral">Genieße deine freien Tage und erhole dich gut!</string>
+    <string name="custom_holidays_title">Eigene Ferien</string>
+    <string name="custom_holidays_desc">Eigene Ferienzeiten für Offline-Profile festlegen</string>
+    <string name="custom_holidays_add">Ferien hinzufügen</string>
+    <string name="custom_holidays_empty">Noch keine eigenen Ferien hinzugefügt</string>
+    <string name="custom_holidays_name">Ferienbezeichnung</string>
+    <string name="custom_holidays_start_date">Startdatum</string>
+    <string name="custom_holidays_end_date">Enddatum</string>
+    <string name="custom_holidays_error_name_empty">Ferienbezeichnung darf nicht leer sein</string>
+    <string name="custom_holidays_error_date_range">Enddatum darf nicht vor dem Startdatum liegen</string>
+    <string name="custom_holidays_error_date_format">Ungültiges Datumsformat (JJJJ-MM-TT)</string>
 </resources>

@@ -38,7 +38,7 @@ android {
 		minSdk = 21
 		targetSdk = 35
 		versionCode = generateVersionCode()
-		versionName = "6.0.0-beta03"
+		versionName = "6.0.0"
 		vectorDrawables.useSupportLibrary = true
 		testInstrumentationRunner = "com.rxnzolaf.untis.HiltTestRunner"
 

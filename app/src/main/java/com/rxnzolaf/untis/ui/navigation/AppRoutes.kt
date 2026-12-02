@@ -76,6 +76,9 @@ object AppRoutes {
 		data object CustomNames
 
 		@Serializable
+		data object CustomHolidays
+
+		@Serializable
 		data object About {
 
 			@Serializable

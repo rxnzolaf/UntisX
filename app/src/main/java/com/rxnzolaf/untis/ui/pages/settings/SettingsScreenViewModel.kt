@@ -29,7 +29,7 @@ import javax.inject.Named
 @HiltViewModel(assistedFactory = SettingsScreenViewModel.Factory::class)
 class SettingsScreenViewModel @AssistedInject constructor(
 	globalSettingsRepository: GlobalSettingsRepository,
-	private val userRepository: UserRepository,
+	val userRepository: UserRepository,
 	internal val userSettingsRepository: UserSettingsRepository,
 	internal val autoMuteService: AutoMuteService,
 	internal val savedStateHandle: SavedStateHandle,
