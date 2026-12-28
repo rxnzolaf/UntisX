@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.datepicker
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.SizeTransform
@@ -43,7 +44,7 @@ fun DatePickerHeader(
 	val isNext = remember { mutableStateOf(true) }
 	Row(
 		modifier = modifier
-            .padding(start = 8.dp, top = 8.dp)
+            .padding(start = Spacing.s, top = Spacing.s)
             .fillMaxWidth(),
 		horizontalArrangement = Arrangement.SpaceBetween,
 		verticalAlignment = Alignment.CenterVertically

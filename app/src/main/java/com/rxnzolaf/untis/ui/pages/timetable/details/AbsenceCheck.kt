@@ -178,12 +178,12 @@ internal fun AbsenceCheck(
 						else if (existingAbsence != null)
 							Icon(
 								painterResource(id = R.drawable.all_cross),
-								contentDescription = "Absent"
+								contentDescription = stringResource(R.string.absences_state_absent)
 							)
 						else
 							Icon(
 								painterResource(id = R.drawable.all_check),
-								contentDescription = "Present"
+								contentDescription = stringResource(R.string.absences_state_present)
 							)
 					},
 					modifier = Modifier.combinedClickable(

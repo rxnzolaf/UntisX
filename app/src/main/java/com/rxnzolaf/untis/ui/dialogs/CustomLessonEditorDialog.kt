@@ -1,5 +1,8 @@
 package com.rxnzolaf.untis.ui.dialogs
 
+import com.rxnzolaf.untis.ui.theme.readableOn
+import com.rxnzolaf.untis.ui.theme.Spacing
+import com.rxnzolaf.untis.ui.theme.Sizes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -85,7 +88,7 @@ fun CustomLessonEditorDialog(
 
 	AlertDialog(
 		onDismissRequest = onDismiss,
-		title = { Text("Eigener Stundenplan verwalten") },
+		title = { Text(stringResource(R.string.custom_editor_title)) },
 		text = {
 			Column(
 				modifier = Modifier
@@ -107,10 +110,10 @@ fun CustomLessonEditorDialog(
 					},
 					modifier = Modifier.fillMaxWidth()
 				) {
-					Text("+ Stunde hinzufügen")
+					Text(stringResource(R.string.custom_editor_add_lesson))
 				}
 
-				Spacer(modifier = Modifier.height(8.dp))
+				Spacer(modifier = Modifier.height(Spacing.s))
 
 				LazyColumn(
 					modifier = Modifier.weight(1f)
@@ -119,7 +122,7 @@ fun CustomLessonEditorDialog(
 						Card(
 							modifier = Modifier
 								.fillMaxWidth()
-								.padding(vertical = 4.dp)
+								.padding(vertical = Spacing.xs)
 								.clickable {
 									editingLesson = lesson
 									showEditor = true
@@ -128,7 +131,7 @@ fun CustomLessonEditorDialog(
 							Row(
 								modifier = Modifier
 									.fillMaxWidth()
-									.padding(12.dp),
+									.padding(Spacing.m),
 								verticalAlignment = Alignment.CenterVertically
 							) {
 								Box(
@@ -146,14 +149,14 @@ fun CustomLessonEditorDialog(
 								Column(
 									modifier = Modifier
 										.weight(1f)
-										.padding(start = 12.dp)
+										.padding(start = Spacing.m)
 								) {
 									Text(
 										text = "${lesson.subjectName} (${lesson.shortName})",
 										fontWeight = FontWeight.Bold
 									)
 									Text(
-										text = "Tag ${lesson.dayOfWeek} • ${lesson.startTime} - ${lesson.endTime} • ${lesson.room}",
+										text = stringResource(R.string.custom_editor_lesson_summary, lesson.dayOfWeek.toString(), lesson.startTime, lesson.endTime, lesson.room.toString()),
 										style = MaterialTheme.typography.bodySmall
 									)
 								}
@@ -162,7 +165,7 @@ fun CustomLessonEditorDialog(
 										userDao.deleteCustomLesson(lesson)
 									}
 								}) {
-									Icon(Icons.Outlined.Delete, contentDescription = "Löschen")
+									Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.all_delete_lesson))
 								}
 							}
 						}
@@ -253,7 +256,7 @@ fun SingleLessonEditorDialog(
 		title = { Text(if (lesson.id == 0L) "Stunde hinzufügen" else "Stunde bearbeiten") },
 		text = {
 			LazyColumn(
-				verticalArrangement = Arrangement.spacedBy(8.dp)
+				verticalArrangement = Arrangement.spacedBy(Spacing.s)
 			) {
 				// Class Picker
 				item {
@@ -432,7 +435,7 @@ fun SingleLessonEditorDialog(
 							value = days.getOrNull(dayOfWeek - 1) ?: "Montag",
 							onValueChange = {},
 							readOnly = true,
-							label = { Text("Wochentag") },
+							label = { Text(stringResource(R.string.custom_editor_weekday)) },
 							trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = dayExpanded) },
 							modifier = Modifier
 								.fillMaxWidth()
@@ -459,18 +462,18 @@ fun SingleLessonEditorDialog(
 				item {
 					Row(
 						modifier = Modifier.fillMaxWidth(),
-						horizontalArrangement = Arrangement.spacedBy(8.dp)
+						horizontalArrangement = Arrangement.spacedBy(Spacing.s)
 					) {
 						OutlinedTextField(
 							value = startTime,
 							onValueChange = { startTime = it },
-							label = { Text("Start (08:00)") },
+							label = { Text(stringResource(R.string.custom_editor_start)) },
 							modifier = Modifier.weight(1f)
 						)
 						OutlinedTextField(
 							value = endTime,
 							onValueChange = { endTime = it },
-							label = { Text("Ende (08:45)") },
+							label = { Text(stringResource(R.string.custom_editor_end)) },
 							modifier = Modifier.weight(1f)
 						)
 					}
@@ -478,19 +481,19 @@ fun SingleLessonEditorDialog(
 
 				// Color Picker
 				item {
-					Text("Farbe wählen:", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 4.dp))
+					Text(stringResource(R.string.custom_editor_color), fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = Spacing.xs))
 					Row(
 						modifier = Modifier.fillMaxWidth(),
-						horizontalArrangement = Arrangement.spacedBy(8.dp)
+						horizontalArrangement = Arrangement.SpaceBetween
 					) {
 						defaultCustomColors.forEach { hex ->
 							Box(
 								modifier = Modifier
-									.size(32.dp)
+									.size(Sizes.minTouch)
 									.clip(CircleShape)
-									.background(Color(hex.toColorInt()))
 									.clickable { color = hex }
-									.padding(4.dp),
+									.padding(Spacing.xs)
+									.background(Color(hex.toColorInt()), CircleShape),
 								contentAlignment = Alignment.Center
 							) {
 								if (color == hex) {
@@ -498,7 +501,7 @@ fun SingleLessonEditorDialog(
 										modifier = Modifier
 											.size(10.dp)
 											.clip(CircleShape)
-											.background(Color.White)
+											.background(readableOn(Color.White, Color(hex.toColorInt())))
 									)
 								}
 							}
@@ -531,7 +534,7 @@ fun SingleLessonEditorDialog(
 					}
 				}
 			) {
-				Text("Speichern")
+				Text(stringResource(R.string.custom_editor_save))
 			}
 		},
 		dismissButton = {
@@ -594,7 +597,7 @@ fun SingleLessonEditorDialog(
 						singleLine = true,
 						modifier = Modifier.fillMaxWidth()
 					)
-					Spacer(modifier = Modifier.height(8.dp))
+					Spacer(modifier = Modifier.height(Spacing.s))
 					OutlinedTextField(
 						value = newShort,
 						onValueChange = { newShort = it },
@@ -643,7 +646,7 @@ fun SingleLessonEditorDialog(
 						singleLine = true,
 						modifier = Modifier.fillMaxWidth()
 					)
-					Spacer(modifier = Modifier.height(8.dp))
+					Spacer(modifier = Modifier.height(Spacing.s))
 					OutlinedTextField(
 						value = newShort,
 						onValueChange = { newShort = it },

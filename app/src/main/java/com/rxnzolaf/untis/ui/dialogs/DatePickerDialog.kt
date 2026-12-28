@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.dialogs
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,7 +49,7 @@ fun DatePickerDialog(
 								AlertDialogDefaults.TonalElevation
 							)
 						)
-						.padding(horizontal = 24.dp, vertical = 16.dp)
+						.padding(horizontal = Spacing.xl, vertical = Spacing.l)
 				) {
 					Text(
 						text = stringResource(R.string.all_datepicker_select).uppercase(),
@@ -60,7 +61,7 @@ fun DatePickerDialog(
 						text = selectedDay.value.format(DateTimeFormatter.ofPattern("EE, MMM d")),
 						style = MaterialTheme.typography.headlineMedium,
 						color = MaterialTheme.colorScheme.onSurface,
-						modifier = Modifier.padding(top = 16.dp),
+						modifier = Modifier.padding(top = Spacing.l),
 						maxLines = 1
 					)
 				}
@@ -72,7 +73,7 @@ fun DatePickerDialog(
 					mainAxisSpacing = 8.dp,
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(horizontal = 24.dp, vertical = 16.dp)
+						.padding(horizontal = Spacing.xl, vertical = Spacing.l)
 				) {
 					TextButton(
 						onClick = { onDateSelected(LocalDate.now()) }
@@ -81,7 +82,7 @@ fun DatePickerDialog(
 					}
 
 					Row(
-						horizontalArrangement = Arrangement.spacedBy(8.dp)
+						horizontalArrangement = Arrangement.spacedBy(Spacing.s)
 					) {
 						TextButton(
 							modifier = Modifier,

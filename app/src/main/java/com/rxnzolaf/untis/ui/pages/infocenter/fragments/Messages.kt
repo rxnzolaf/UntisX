@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.infocenter.fragments
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import android.widget.TextView
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -109,7 +110,7 @@ fun InfoCenterMessages(viewModel: InfoCenterViewModel = hiltViewModel()) {
 									items(it) { message ->
 										Card(
 											modifier = Modifier
-												.padding(horizontal = 16.dp, vertical = 8.dp)
+												.padding(horizontal = Spacing.l, vertical = Spacing.s)
 												.clip(CardDefaults.shape)
 										) {
 											MessagePreview(
@@ -139,7 +140,7 @@ fun InfoCenterMessages(viewModel: InfoCenterViewModel = hiltViewModel()) {
 										) {
 											Card(
 												modifier = Modifier
-													.padding(horizontal = 16.dp, vertical = 8.dp)
+													.padding(horizontal = Spacing.l, vertical = Spacing.s)
 													.sharedBounds(
 														sharedContentState = rememberSharedContentState(key = "${message.id}-bounds"),
 														animatedVisibilityScope = this@AnimatedVisibility,
@@ -227,7 +228,7 @@ private fun SharedTransitionScope.MessageDetails(
 					Column {
 						Card(
 							modifier = Modifier
-								.padding(horizontal = 16.dp, vertical = 8.dp)
+								.padding(horizontal = Spacing.l, vertical = Spacing.s)
 								.sharedBounds(
 									sharedContentState = rememberSharedContentState(key = "${targetMessage.id}-bounds"),
 									animatedVisibilityScope = this@AnimatedContent,
@@ -253,7 +254,7 @@ private fun SharedTransitionScope.MessageDetails(
 								Text(
 									modifier = Modifier
 										.fillMaxWidth()
-										.padding(horizontal = 16.dp)
+										.padding(horizontal = Spacing.l)
 										.verticalScroll(rememberScrollState())
 										.placeholder(
 											visible = messageContent == null,
@@ -270,8 +271,8 @@ private fun SharedTransitionScope.MessageDetails(
 									Row(
 										modifier = Modifier
 											.fillMaxWidth()
-											.padding(horizontal = 16.dp, vertical = 12.dp),
-										horizontalArrangement = Arrangement.spacedBy(12.dp)
+											.padding(horizontal = Spacing.l, vertical = Spacing.m),
+										horizontalArrangement = Arrangement.spacedBy(Spacing.m)
 									) {
 										if (canReply) {
 											FilledTonalButton(
@@ -305,7 +306,7 @@ private fun SharedTransitionScope.MessageDetails(
 										}
 									}
 								} else {
-									Spacer(modifier = Modifier.height(12.dp))
+									Spacer(modifier = Modifier.height(Spacing.m))
 								}
 							}
 						}
@@ -366,7 +367,7 @@ private fun SharedTransitionScope.MessagePreview(
 	Row(
 		modifier = modifier
 			.fillMaxWidth()
-			.padding(horizontal = 16.dp, vertical = 12.dp),
+			.padding(horizontal = Spacing.l, vertical = Spacing.m),
 	) {
 		imageUrl?.let {
 			val painter = rememberAsyncImagePainter(imageUrl, contentScale = ContentScale.Crop)
@@ -376,7 +377,7 @@ private fun SharedTransitionScope.MessagePreview(
 				contentScale = ContentScale.Crop,
 				contentDescription = null,
 				modifier = Modifier
-					.padding(end = 16.dp)
+					.padding(end = Spacing.l)
 					.size(40.dp)
 					.clip(shape = CircleShape)
 					.placeholder(
@@ -406,7 +407,7 @@ private fun SharedTransitionScope.MessagePreview(
 		Column(
 			horizontalAlignment = Alignment.End,
 			modifier = Modifier
-				.padding(start = 16.dp)
+				.padding(start = Spacing.l)
 		) {
 			time?.let {
 				Text(

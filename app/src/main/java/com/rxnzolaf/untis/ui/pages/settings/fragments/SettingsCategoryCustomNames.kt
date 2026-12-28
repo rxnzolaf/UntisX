@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.settings.fragments
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -58,7 +59,7 @@ fun SettingsCategoryCustomNames() {
 		}
 	}
 
-	Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+	Column(modifier = Modifier.fillMaxSize().padding(Spacing.l)) {
 		TabRow(selectedTabIndex = selectedTab) {
 			Tab(
 				selected = selectedTab == 0,
@@ -72,7 +73,7 @@ fun SettingsCategoryCustomNames() {
 			)
 		}
 
-		Spacer(modifier = Modifier.height(16.dp))
+		Spacer(modifier = Modifier.height(Spacing.l))
 
 		if (selectedTab == 0) {
 			OutlinedTextField(
@@ -83,11 +84,11 @@ fun SettingsCategoryCustomNames() {
 				singleLine = true
 			)
 
-			Spacer(modifier = Modifier.height(8.dp))
+			Spacer(modifier = Modifier.height(Spacing.s))
 
 			Row(
 				modifier = Modifier.fillMaxWidth(),
-				horizontalArrangement = Arrangement.spacedBy(8.dp)
+				horizontalArrangement = Arrangement.spacedBy(Spacing.s)
 			) {
 				OutlinedButton(
 					onClick = { showResetAllConfirm = true },
@@ -97,7 +98,7 @@ fun SettingsCategoryCustomNames() {
 				}
 			}
 
-			Spacer(modifier = Modifier.height(8.dp))
+			Spacer(modifier = Modifier.height(Spacing.s))
 
 			val filteredSubjects = allSubjects.filter { element ->
 				val name = masterDataRepository.getLongName(element)
@@ -107,7 +108,7 @@ fun SettingsCategoryCustomNames() {
 
 			LazyColumn(
 				modifier = Modifier.weight(1f),
-				verticalArrangement = Arrangement.spacedBy(4.dp)
+				verticalArrangement = Arrangement.spacedBy(Spacing.xs)
 			) {
 				items(filteredSubjects) { element ->
 					val longName = masterDataRepository.getLongName(element)
@@ -118,7 +119,9 @@ fun SettingsCategoryCustomNames() {
 						headlineContent = { Text(custom?.nickname?.ifBlank { longName } ?: longName) },
 						supportingContent = {
 							val abbr = custom?.abbreviation?.takeIf { it.isNotBlank() } ?: shortName
-							Text("Kürzel: $abbr" + if (!custom?.nickname.isNullOrBlank()) " • (Org: $longName)" else "")
+							val summary = stringResource(R.string.custom_names_summary, abbr)
+							val original = stringResource(R.string.custom_names_original, longName)
+							Text(if (custom?.nickname.isNullOrBlank()) summary else "$summary • $original")
 						},
 						modifier = Modifier
 							.fillMaxWidth()
@@ -132,7 +135,7 @@ fun SettingsCategoryCustomNames() {
 		} else {
 			LazyColumn(
 				modifier = Modifier.weight(1f),
-				verticalArrangement = Arrangement.spacedBy(8.dp)
+				verticalArrangement = Arrangement.spacedBy(Spacing.s)
 			) {
 				items(DayOfWeek.entries) { day ->
 					val dayVal = day.value
@@ -143,9 +146,9 @@ fun SettingsCategoryCustomNames() {
 					var abbr by remember(custom) { mutableStateOf(custom?.abbreviation ?: "") }
 
 					Card(modifier = Modifier.fillMaxWidth()) {
-						Column(modifier = Modifier.padding(12.dp)) {
+						Column(modifier = Modifier.padding(Spacing.m)) {
 							Text(text = defaultName, style = MaterialTheme.typography.titleMedium)
-							Spacer(modifier = Modifier.height(8.dp))
+							Spacer(modifier = Modifier.height(Spacing.s))
 							OutlinedTextField(
 								value = nick,
 								onValueChange = {
@@ -158,7 +161,7 @@ fun SettingsCategoryCustomNames() {
 								singleLine = true,
 								modifier = Modifier.fillMaxWidth()
 							)
-							Spacer(modifier = Modifier.height(4.dp))
+							Spacer(modifier = Modifier.height(Spacing.xs))
 							OutlinedTextField(
 								value = abbr,
 								onValueChange = {

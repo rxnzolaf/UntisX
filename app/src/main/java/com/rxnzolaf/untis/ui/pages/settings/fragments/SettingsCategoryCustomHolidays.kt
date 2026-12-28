@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.settings.fragments
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -69,7 +70,7 @@ fun SettingsCategoryCustomHolidays() {
 	Column(
 		modifier = Modifier
 			.fillMaxSize()
-			.padding(16.dp)
+			.padding(Spacing.l)
 	) {
 		Text(
 			text = stringResource(R.string.custom_holidays_title),
@@ -81,7 +82,7 @@ fun SettingsCategoryCustomHolidays() {
 			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
 
-		Spacer(modifier = Modifier.height(12.dp))
+		Spacer(modifier = Modifier.height(Spacing.m))
 
 		OutlinedButton(
 			onClick = {
@@ -96,11 +97,11 @@ fun SettingsCategoryCustomHolidays() {
 			modifier = Modifier.fillMaxWidth()
 		) {
 			Icon(Icons.Outlined.Add, contentDescription = null)
-			Spacer(modifier = Modifier.padding(start = 8.dp))
+			Spacer(modifier = Modifier.padding(start = Spacing.s))
 			Text(stringResource(R.string.custom_holidays_add))
 		}
 
-		Spacer(modifier = Modifier.height(16.dp))
+		Spacer(modifier = Modifier.height(Spacing.l))
 
 		if (customHolidays.isEmpty()) {
 			Card(modifier = Modifier.fillMaxWidth()) {
@@ -108,7 +109,7 @@ fun SettingsCategoryCustomHolidays() {
 					horizontalAlignment = Alignment.CenterHorizontally,
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(24.dp)
+						.padding(Spacing.xl)
 				) {
 					Text(
 						text = stringResource(R.string.custom_holidays_empty),
@@ -171,7 +172,7 @@ fun SettingsCategoryCustomHolidays() {
 						singleLine = true,
 						modifier = Modifier.fillMaxWidth()
 					)
-					Spacer(modifier = Modifier.height(8.dp))
+					Spacer(modifier = Modifier.height(Spacing.s))
 					OutlinedTextField(
 						value = startDateStr,
 						onValueChange = {
@@ -182,7 +183,7 @@ fun SettingsCategoryCustomHolidays() {
 						singleLine = true,
 						modifier = Modifier.fillMaxWidth()
 					)
-					Spacer(modifier = Modifier.height(8.dp))
+					Spacer(modifier = Modifier.height(Spacing.s))
 					OutlinedTextField(
 						value = endDateStr,
 						onValueChange = {
@@ -195,7 +196,7 @@ fun SettingsCategoryCustomHolidays() {
 					)
 
 					errorMessage?.let { error ->
-						Spacer(modifier = Modifier.height(8.dp))
+						Spacer(modifier = Modifier.height(Spacing.s))
 						Text(
 							text = error,
 							color = MaterialTheme.colorScheme.error,

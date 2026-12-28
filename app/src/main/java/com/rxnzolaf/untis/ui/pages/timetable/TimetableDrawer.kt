@@ -1,5 +1,7 @@
 package com.rxnzolaf.untis.ui.pages.timetable
 
+import com.rxnzolaf.untis.ui.theme.Spacing
+import com.rxnzolaf.untis.ui.theme.Sizes
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -116,11 +118,11 @@ fun TimetableDrawer(
 		drawerContent = {
 			ModalDrawerSheet(
 				modifier = Modifier
-					.width(320.dp) // default: 360.dp
+					.width(Sizes.drawerWidth)
 					.fillMaxHeight()
 					.verticalScroll(drawerScrollState)
 			) {
-				Spacer(modifier = Modifier.height(24.dp))
+				Spacer(modifier = Modifier.height(Spacing.xl))
 
 				DrawerText(stringResource(id = R.string.all_favourites))
 
@@ -168,8 +170,8 @@ fun TimetableDrawer(
 							) {
 								Icon(
 									painter = painterResource(id = R.drawable.all_bookmark_remove),
-									contentDescription = "Remove Bookmark"
-								) //TODO: Extract String resource
+									contentDescription = stringResource(R.string.maindrawer_bookmarks_remove)
+								)
 							}
 						},
 						label = { Text(text = viewModel.getBookmarkDisplayName(bookmark)) },

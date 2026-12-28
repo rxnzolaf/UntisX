@@ -30,7 +30,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.TextUnit
-import com.rxnzolaf.untis.R
+import com.rxnzolaf.untis.ui.common.color
+import com.rxnzolaf.untis.ui.common.iconRes
+import com.rxnzolaf.untis.ui.common.labelRes
 import com.rxnzolaf.untis.ui.theme.LocalUntisTheme
 import com.rxnzolaf.untis.ui.theme.Sizes
 import com.rxnzolaf.untis.ui.theme.readableOn
@@ -130,12 +132,7 @@ fun <T> WeekViewEvent(
 	val holidayColor = MaterialTheme.colorScheme.onSurfaceVariant
 	val holidayTextStyle = MaterialTheme.typography.bodyLarge + eventStyle.lessonNameStyle
 
-	val statusColor = when (event.status) {
-		LessonStatus.CANCELLED -> theme.status.cancelled
-		LessonStatus.EXAM -> theme.status.exam
-		LessonStatus.IRREGULAR -> theme.status.irregular
-		null -> Color.Transparent
-	}
+	val statusColor = event.status?.color() ?: Color.Transparent
 
 	BoxWithConstraints(
 		modifier = modifier
@@ -275,20 +272,8 @@ fun <T> WeekViewEvent(
 
 			event.status?.let { status ->
 				Icon(
-					painter = painterResource(
-						when (status) {
-							LessonStatus.CANCELLED -> R.drawable.all_cross
-							LessonStatus.EXAM -> R.drawable.infocenter_exam
-							LessonStatus.IRREGULAR -> R.drawable.all_swap
-						}
-					),
-					contentDescription = stringResource(
-						when (status) {
-							LessonStatus.CANCELLED -> R.string.all_status_cancelled
-							LessonStatus.EXAM -> R.string.all_exam
-							LessonStatus.IRREGULAR -> R.string.all_status_irregular
-						}
-					),
+					painter = painterResource(status.iconRes),
+					contentDescription = stringResource(status.labelRes),
 					tint = readableOn(Color.White, statusColor),
 					modifier = Modifier
 						.align(Alignment.TopEnd)

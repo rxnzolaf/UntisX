@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.settings
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -48,7 +49,7 @@ fun NavGraphBuilder.settingsNav(
 			val currentUser = (userState as? UserRepository.UserState.User)?.user
 			val isCustomUser = currentUser?.let { it.apiHost == "custom" || it.isCustom } == true
 
-			Spacer(modifier = Modifier.height(8.dp))
+			Spacer(modifier = Modifier.height(Spacing.s))
 
 			SettingsCategory(
 				key = AppRoutes.Settings.General,

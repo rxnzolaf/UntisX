@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.settings.fragments
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -110,8 +111,8 @@ fun SettingsCategoryAbout(navController: NavController) {
 				},
 				confirmButton = {
 					FlowRow(
-						horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-						verticalArrangement = Arrangement.spacedBy(8.dp),
+						horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End),
+						verticalArrangement = Arrangement.spacedBy(Spacing.s),
 						modifier = Modifier
 							.fillMaxWidth()
 					) {
@@ -124,7 +125,7 @@ fun SettingsCategoryAbout(navController: NavController) {
 						}
 
 						Row(
-							horizontalArrangement = Arrangement.spacedBy(8.dp)
+							horizontalArrangement = Arrangement.spacedBy(Spacing.s)
 						) {
 							TextButton(
 								onClick = {

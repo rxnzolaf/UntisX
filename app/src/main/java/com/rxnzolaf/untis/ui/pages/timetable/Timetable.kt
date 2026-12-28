@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.timetable
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -168,7 +169,7 @@ fun Timetable(
 					FloatingActionButton(onClick = { customLessonDialog = true }) {
 						Icon(
 							imageVector = Icons.Outlined.Add,
-							contentDescription = "Stunden bearbeiten"
+							contentDescription = stringResource(R.string.main_edit_lessons)
 						)
 					}
 				}
@@ -238,7 +239,7 @@ fun Timetable(
 							IconButton(
 								modifier = Modifier
 									.align(Alignment.BottomEnd)
-									.padding(end = 8.dp)
+									.padding(end = Spacing.s)
 									.bottomInsets(),
 								onClick = {
 									viewModel.showFeedback()
@@ -246,7 +247,7 @@ fun Timetable(
 							) {
 								Icon(
 									painter = painterResource(R.drawable.all_feedback),
-									contentDescription = "Give feedback"
+									contentDescription = stringResource(R.string.main_give_feedback)
 								)
 							}
 
@@ -262,13 +263,13 @@ fun Timetable(
 										text = stringResource(id = R.string.main_anonymous_login_info_text),
 										textAlign = TextAlign.Center,
 										modifier = Modifier
-											.padding(horizontal = 32.dp)
+											.padding(horizontal = Spacing.xxl)
 									)
 
 									Button(
 										onClick = viewModel.onAnonymousSettingsClick,
 										modifier = Modifier
-											.padding(top = 16.dp)
+											.padding(top = Spacing.l)
 									) {
 										Text(text = stringResource(id = R.string.main_go_to_settings))
 									}
@@ -285,7 +286,7 @@ fun Timetable(
 									),
 									modifier = Modifier
 										.align(Alignment.BottomStart)
-										.padding(start = startPadding + 8.dp, bottom = 8.dp)
+										.padding(start = startPadding + Spacing.s, bottom = Spacing.s)
 										.bottomInsets()
 								)
 							}

@@ -17,6 +17,7 @@
 
 package com.rxnzolaf.untis.ui.dialogs
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,8 +67,8 @@ fun TimePickerDialog(
 					color = MaterialTheme.colorScheme.onSurfaceVariant,
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(horizontal = 24.dp, vertical = 16.dp)
-						.padding(bottom = 8.dp)
+						.padding(horizontal = Spacing.xl, vertical = Spacing.l)
+						.padding(bottom = Spacing.s)
 				)
 
 				TimePicker(
@@ -75,10 +76,10 @@ fun TimePickerDialog(
 				)
 
 				Row(
-					horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+					horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End),
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(horizontal = 24.dp, vertical = 16.dp)
+						.padding(horizontal = Spacing.xl, vertical = Spacing.l)
 				) {
 					TextButton(
 						onClick = onDismiss

@@ -198,7 +198,7 @@ fun WeekViewSidebarLabel(
 
 	Box(
 		modifier = modifier
-			.padding(horizontal = 4.dp)
+			.padding(horizontal = Spacing.xs)
 			.fillMaxSize()
 	) {
 		Text(
@@ -208,7 +208,7 @@ fun WeekViewSidebarLabel(
 			color = MaterialTheme.colorScheme.onSurfaceVariant,
 			modifier = Modifier
 				.align(Alignment.TopStart)
-				.padding(end = 4.dp)
+				.padding(end = Spacing.xs)
 		)
 		Text(
 			text = hour.label,
@@ -225,7 +225,7 @@ fun WeekViewSidebarLabel(
 			color = MaterialTheme.colorScheme.onSurfaceVariant,
 			modifier = Modifier
 				.align(Alignment.BottomEnd)
-				.padding(start = 4.dp)
+				.padding(start = Spacing.xs)
 		)
 	}
 }

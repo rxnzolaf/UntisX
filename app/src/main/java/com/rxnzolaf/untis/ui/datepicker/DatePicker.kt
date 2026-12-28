@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.datepicker
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,7 +24,7 @@ fun DatePicker(
 	Column(
 		modifier = modifier
 			.fillMaxWidth()
-			.padding(horizontal = 16.dp)
+			.padding(horizontal = Spacing.l)
 	) {
 		DatePickerHeader(
 			date = displayedDate,

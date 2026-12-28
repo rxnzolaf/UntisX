@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.common
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -82,7 +83,7 @@ fun DebugDesclaimerAction() {
 		title = { Text("Debug information") }
 	) {
 		Column(
-			verticalArrangement = Arrangement.spacedBy(8.dp),
+			verticalArrangement = Arrangement.spacedBy(Spacing.s),
 			modifier = Modifier.verticalScroll(rememberScrollState())
 		) {
 			Text(
@@ -116,7 +117,7 @@ fun DebugTimetableItemDetailsAction(
 		title = { Text("Raw lesson details") }
 	) {
 		LazyColumn(
-			verticalArrangement = Arrangement.spacedBy(16.dp),
+			verticalArrangement = Arrangement.spacedBy(Spacing.l),
 			modifier = Modifier
 				.fillMaxWidth()
 		) {
@@ -143,7 +144,7 @@ private inline fun <reified T> RawText(item: T, encode: Boolean = true) {
 		modifier = Modifier
 			.clip(RoundedCornerShape(8.dp))
 			.background(MaterialTheme.colorScheme.background)
-			.padding(8.dp)
+			.padding(Spacing.s)
 	) {
 		Text(
 			color = MaterialTheme.colorScheme.onSurface,
@@ -158,7 +159,7 @@ private inline fun <reified T> RawText(item: T, encode: Boolean = true) {
 				painter = painterResource(R.drawable.all_copy),
 				contentDescription = "Copy",
 				modifier = Modifier
-					.padding(end = 8.dp)
+					.padding(end = Spacing.s)
 			)
 			Text("Copy")
 		}

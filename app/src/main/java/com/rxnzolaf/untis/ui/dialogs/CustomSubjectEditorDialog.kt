@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.dialogs
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,10 +45,10 @@ fun CustomSubjectEditorDialog(
 			Column(
 				modifier = Modifier
 					.fillMaxWidth()
-					.padding(vertical = 8.dp)
+					.padding(vertical = Spacing.s)
 			) {
-				Text(text = "Original: $originalLongName ($originalShortName)")
-				Spacer(modifier = Modifier.height(12.dp))
+				Text(text = stringResource(R.string.custom_names_original, "$originalLongName ($originalShortName)"))
+				Spacer(modifier = Modifier.height(Spacing.m))
 				OutlinedTextField(
 					value = nickname,
 					onValueChange = { if (it.length <= 30) nickname = it },
@@ -56,7 +57,7 @@ fun CustomSubjectEditorDialog(
 					singleLine = true,
 					modifier = Modifier.fillMaxWidth()
 				)
-				Spacer(modifier = Modifier.height(8.dp))
+				Spacer(modifier = Modifier.height(Spacing.s))
 				OutlinedTextField(
 					value = abbreviation,
 					onValueChange = { if (it.length <= 6) abbreviation = it },

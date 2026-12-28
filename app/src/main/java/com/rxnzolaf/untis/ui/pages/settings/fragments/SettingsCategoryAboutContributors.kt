@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.settings.fragments
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -97,7 +98,7 @@ fun SettingsCategoryAboutContributors(navController: NavController) {
 				MessageBubble(
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(horizontal = 16.dp, vertical = 8.dp),
+						.padding(horizontal = Spacing.l, vertical = Spacing.s),
 					icon = {
 						Icon(
 							painter = painterResource(id = R.drawable.all_error),

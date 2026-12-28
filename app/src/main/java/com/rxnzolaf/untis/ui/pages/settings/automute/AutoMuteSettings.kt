@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.settings.automute
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Build
@@ -78,7 +79,7 @@ fun AutoMuteSettings(
 				Text(
 					text = it.getDisplayedName(),
 					style = MaterialTheme.typography.titleMedium,
-					modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 32.dp)
+					modifier = Modifier.padding(start = Spacing.l, top = Spacing.s, bottom = Spacing.xxl)
 				)
 			}
 
@@ -118,7 +119,7 @@ fun AutoMuteSettings(
 						}
 					},
 					modifier = Modifier
-						.padding(16.dp)
+						.padding(Spacing.l)
 						.clip(RoundedCornerShape(24.dp))
 				)
 			}

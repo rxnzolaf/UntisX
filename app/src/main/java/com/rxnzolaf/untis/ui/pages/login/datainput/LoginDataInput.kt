@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.login.datainput
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import android.content.res.Configuration
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.AnimatedVisibility
@@ -91,19 +92,19 @@ fun LoginDataInput(
 				modifier = Modifier.fillMaxSize()
 			) {
 				Text(
-					text = "A new school year has begun.",
+					text = stringResource(R.string.login_newyear_title),
 					style = MaterialTheme.typography.titleLarge,
 					textAlign = TextAlign.Center,
-					modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
+					modifier = Modifier.padding(horizontal = Spacing.s, vertical = Spacing.s)
 				)
 				Text(
-					text = "Please wait, UntisX is loading the new timetable data.\nThis may take a moment.",
+					text = stringResource(R.string.login_newyear_text),
 					style = MaterialTheme.typography.bodyMedium,
 					textAlign = TextAlign.Center,
-					modifier = Modifier.padding(horizontal = 8.dp, vertical = 16.dp)
+					modifier = Modifier.padding(horizontal = Spacing.s, vertical = Spacing.l)
 				)
 				CircularProgressIndicator(
-					modifier = Modifier.padding(top = 16.dp)
+					modifier = Modifier.padding(top = Spacing.l)
 				)
 			}
 		}
@@ -195,7 +196,7 @@ fun LoginDataInput(
 						focusManager = focusManager,
 						modifier = Modifier
 							.focusRequester(focusRequester)
-							.padding(bottom = 8.dp)
+							.padding(bottom = Spacing.s)
 					)
 
 					LaunchedEffect(Unit) {
@@ -226,7 +227,7 @@ fun LoginDataInput(
 					MessageBubble(
 						modifier = Modifier
 							.fillMaxWidth()
-							.padding(horizontal = 16.dp, vertical = 8.dp),
+							.padding(horizontal = Spacing.l, vertical = Spacing.s),
 						icon = {
 							Icon(
 								painter = painterResource(id = R.drawable.all_error),
@@ -326,7 +327,7 @@ fun LoginDataInput(
 						label = { Text(stringResource(id = R.string.logindatainput_show_advanced)) },
 						modifier = Modifier
 							.fillMaxWidth()
-							.padding(horizontal = 16.dp),
+							.padding(horizontal = Spacing.l),
 						checked = viewModel.advanced,
 						onCheckedChange = { viewModel.advanced = it },
 						enabled = !viewModel.loading
@@ -403,7 +404,7 @@ private fun InputField(
 	Column(
 		modifier = Modifier
 			.fillMaxWidth()
-			.padding(horizontal = 16.dp, vertical = 8.dp)
+			.padding(horizontal = Spacing.l, vertical = Spacing.s)
 			.bringIntoViewRequester(bringIntoViewRequester)
 	) {
 		OutlinedTextField(
@@ -440,7 +441,7 @@ private fun InputField(
 
 		AnimatedVisibility(visible = !valid) {
 			Text(
-				modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+				modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.xs),
 				color = MaterialTheme.colorScheme.error,
 				style = MaterialTheme.typography.bodyMedium,
 				text = errorText
@@ -459,7 +460,7 @@ private fun InputSwitch(
 		label = label,
 		modifier = Modifier
 			.fillMaxWidth()
-			.padding(horizontal = 16.dp),
+			.padding(horizontal = Spacing.l),
 		checked = state.value ?: false,
 		onCheckedChange = { state.value = it },
 		enabled = enabled
@@ -476,7 +477,7 @@ private fun InputCheckbox(
 		label = label,
 		modifier = Modifier
 			.fillMaxWidth()
-			.padding(horizontal = 16.dp),
+			.padding(horizontal = Spacing.l),
 		checked = state.value ?: false,
 		onCheckedChange = { state.value = it },
 		enabled = enabled

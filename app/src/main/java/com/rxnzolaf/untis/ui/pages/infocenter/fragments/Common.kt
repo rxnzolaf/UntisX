@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.infocenter.fragments
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -32,7 +33,7 @@ internal fun CardLoading() {
 		modifier = Modifier
 			.fillMaxWidth()
 			.height(96.dp)
-			.padding(horizontal = 16.dp, vertical = 8.dp)
+			.padding(horizontal = Spacing.l, vertical = Spacing.s)
 			.placeholder(
 				visible = true,
 				color = PlaceholderDefaults.color(),
@@ -63,7 +64,7 @@ internal fun InfoCenterLoading() {
 				text = "",
 				modifier = Modifier
 					.fillMaxWidth()
-					.padding(top = 8.dp)
+					.padding(top = Spacing.s)
 					.placeholder(
 						visible = true,
 						color = PlaceholderDefaults.color(),
@@ -80,7 +81,7 @@ internal fun InfoCenterError(error: Throwable) {
 	MessageBubble(
 		modifier = Modifier
 			.fillMaxWidth()
-			.padding(horizontal = 16.dp, vertical = 8.dp),
+			.padding(horizontal = Spacing.l, vertical = Spacing.s),
 		icon = {
 			Icon(
 				painter = painterResource(id = R.drawable.all_error),

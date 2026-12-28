@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.common
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -41,18 +42,18 @@ fun MessageBubble(
 					Box(
 						Modifier
 							.align(Alignment.CenterVertically)
-							.padding(start = 16.dp, top = 16.dp, bottom = 16.dp)
+							.padding(start = Spacing.l, top = Spacing.l, bottom = Spacing.l)
 					) { icon() }
 				}
 
 				Column(
 					modifier = Modifier
 						.weight(1f)
-						.padding(vertical = 8.dp)
+						.padding(vertical = Spacing.s)
 				) {
 					Box(
 						Modifier
-							.padding(start = 16.dp, end = 16.dp),
+							.padding(start = Spacing.l, end = Spacing.l),
 						contentAlignment = Alignment.CenterStart
 					) {
 						Text(
@@ -65,7 +66,7 @@ fun MessageBubble(
 					messageTextRaw?.let {
 						Box(
 							Modifier
-								.padding(start = 16.dp, end = 16.dp),
+								.padding(start = Spacing.l, end = Spacing.l),
 							contentAlignment = Alignment.CenterStart
 						) {
 							Text(

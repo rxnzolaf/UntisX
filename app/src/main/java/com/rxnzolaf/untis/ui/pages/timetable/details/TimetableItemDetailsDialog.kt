@@ -1,5 +1,8 @@
 package com.rxnzolaf.untis.ui.pages.timetable.details
 
+import com.rxnzolaf.untis.ui.theme.Spacing
+import com.rxnzolaf.untis.ui.weekview.LessonStatus
+import com.rxnzolaf.untis.ui.common.LessonStatusLabel
 import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -286,7 +289,7 @@ fun TimetableItemDetailsDialog(
 						inactiveColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
 						modifier = Modifier
 							.align(Alignment.CenterHorizontally)
-							.padding(16.dp)
+							.padding(Spacing.l)
 							.bottomInsets()
 					)
 			}
@@ -314,15 +317,12 @@ private fun TimetableItemDetailsDialogPage(
 	val context = LocalContext.current
 	val uriHandler = LocalUriHandler.current
 	val scope = rememberCoroutineScope()
-	val title = periodItem.getLong(ElementType.SUBJECT).let { title ->
-		if (periodItem.isCancelled())
-			stringResource(R.string.all_lesson_cancelled, title)
-		else if (periodItem.isIrregular())
-			stringResource(R.string.all_lesson_irregular, title)
-		else if (periodItem.isExam())
-			stringResource(R.string.all_lesson_exam, title)
-		else
-			title
+	val title = periodItem.getLong(ElementType.SUBJECT)
+	val status = when {
+		periodItem.isCancelled() -> LessonStatus.CANCELLED
+		periodItem.isExam() -> LessonStatus.EXAM
+		periodItem.isIrregular() -> LessonStatus.IRREGULAR
+		else -> null
 	}
 
 	val errorMessage = error?.message?.let { stringResource(id = R.string.all_error_details, it) }
@@ -387,7 +387,7 @@ private fun TimetableItemDetailsDialogPage(
 			contentDescription = null,
 			tint = MaterialTheme.colorScheme.tertiary,
 			modifier = Modifier
-				.padding(top = 24.dp, bottom = 8.dp)
+				.padding(top = Spacing.xl, bottom = Spacing.s)
 				.size(dimensionResource(id = R.dimen.size_header_icon))
 		)
 
@@ -395,19 +395,21 @@ private fun TimetableItemDetailsDialogPage(
 			verticalAlignment = Alignment.CenterVertically,
 			horizontalArrangement = Arrangement.Center,
 			modifier = Modifier
-				.padding(horizontal = 8.dp)
+				.padding(horizontal = Spacing.s)
 				.clip(RoundedCornerShape(8.dp))
 				.clickable {
 					periodItem.subjects.firstOrNull()?.let { editingSubjectElement = it }
 				}
-				.padding(8.dp)
+				.padding(Spacing.s)
 		) {
 			Text(
 				text = title,
 				style = MaterialTheme.typography.headlineSmall,
-				textAlign = TextAlign.Center
+				textAlign = TextAlign.Center,
+				textDecoration = if (status == LessonStatus.CANCELLED) TextDecoration.LineThrough else null,
+				modifier = Modifier.weight(1f, fill = false)
 			)
-			Spacer(modifier = Modifier.width(8.dp))
+			Spacer(modifier = Modifier.width(Spacing.s))
 			Icon(
 				imageVector = Icons.Outlined.Edit,
 				contentDescription = stringResource(R.string.custom_names_edit_subject),
@@ -416,17 +418,19 @@ private fun TimetableItemDetailsDialogPage(
 			)
 		}
 
+		status?.let { LessonStatusLabel(it) }
+
 		Text(
 			text = time,
 			style = MaterialTheme.typography.labelLarge,
-			modifier = Modifier.padding(top = 8.dp)
+			modifier = Modifier.padding(top = Spacing.s)
 		)
 
 		HorizontalDivider(
-			color = MaterialTheme.colorScheme.outline,
+			color = MaterialTheme.colorScheme.outlineVariant,
 			modifier = Modifier
-				.padding(top = 24.dp, bottom = 12.dp)
-				.padding(horizontal = 16.dp)
+				.padding(top = Spacing.xl, bottom = Spacing.m)
+				.padding(horizontal = Spacing.l)
 		)
 
 		masterDataRepository.run {
@@ -440,7 +444,7 @@ private fun TimetableItemDetailsDialogPage(
 						painter = painterResource(id = R.drawable.all_teachers),
 						contentDescription = stringResource(id = R.string.all_teachers),
 						tint = MaterialTheme.colorScheme.onSurface,
-						modifier = Modifier.padding(start = 8.dp)
+						modifier = Modifier.padding(start = Spacing.s)
 					)
 				}
 			)
@@ -454,7 +458,7 @@ private fun TimetableItemDetailsDialogPage(
 						painter = painterResource(id = R.drawable.all_classes),
 						contentDescription = stringResource(id = R.string.all_classes),
 						tint = MaterialTheme.colorScheme.onSurface,
-						modifier = Modifier.padding(start = 8.dp)
+						modifier = Modifier.padding(start = Spacing.s)
 					)
 				}
 			)
@@ -468,7 +472,7 @@ private fun TimetableItemDetailsDialogPage(
 						painter = painterResource(id = R.drawable.all_rooms),
 						contentDescription = stringResource(id = R.string.all_rooms),
 						tint = MaterialTheme.colorScheme.onSurface,
-						modifier = Modifier.padding(start = 8.dp)
+						modifier = Modifier.padding(start = Spacing.s)
 					)
 				}
 			)
@@ -488,7 +492,7 @@ private fun TimetableItemDetailsDialogPage(
 									painter = painterResource(id = R.drawable.all_info),
 									contentDescription = stringResource(id = R.string.all_lesson_info),
 									tint = MaterialTheme.colorScheme.onSurface,
-									modifier = Modifier.padding(horizontal = 8.dp)
+									modifier = Modifier.padding(horizontal = Spacing.s)
 								)
 							}
 						)
@@ -522,7 +526,7 @@ private fun TimetableItemDetailsDialogPage(
 							painter = painterResource(id = R.drawable.all_homework),
 							contentDescription = stringResource(id = R.string.all_homework),
 							tint = MaterialTheme.colorScheme.onSurface,
-							modifier = Modifier.padding(horizontal = 8.dp)
+							modifier = Modifier.padding(horizontal = Spacing.s)
 						)
 					},
 					trailingContent = if (homeWork.attachments.isNotEmpty()) {
@@ -552,7 +556,7 @@ private fun TimetableItemDetailsDialogPage(
 							painter = painterResource(id = R.drawable.infocenter_exam),
 							contentDescription = stringResource(id = R.string.all_exam),
 							tint = MaterialTheme.colorScheme.onSurface,
-							modifier = Modifier.padding(horizontal = 8.dp)
+							modifier = Modifier.padding(horizontal = Spacing.s)
 						)
 					},
 					trailingContent = {
@@ -594,7 +598,7 @@ private fun TimetableItemDetailsDialogPage(
 							painter = painterResource(id = R.drawable.all_lesson_online),
 							contentDescription = stringResource(id = R.string.all_lesson_info),
 							tint = MaterialTheme.colorScheme.onSurface,
-							modifier = Modifier.padding(horizontal = 8.dp)
+							modifier = Modifier.padding(horizontal = Spacing.s)
 						)
 					},
 					trailingContent = periodItem.originalPeriod.onlinePeriodLink?.let {
@@ -638,7 +642,7 @@ private fun TimetableItemDetailsDialogPage(
 							),
 							contentDescription = stringResource(id = R.string.all_absences),
 							tint = MaterialTheme.colorScheme.onSurface,
-							modifier = Modifier.padding(horizontal = 8.dp)
+							modifier = Modifier.padding(horizontal = Spacing.s)
 						)
 					},
 					onClick = {
@@ -679,7 +683,7 @@ private fun TimetableItemDetailsDialogPage(
 							painter = painterResource(id = R.drawable.all_lessontopic),
 							contentDescription = stringResource(id = R.string.all_lessontopic),
 							tint = MaterialTheme.colorScheme.onSurface,
-							modifier = Modifier.padding(horizontal = 8.dp)
+							modifier = Modifier.padding(horizontal = Spacing.s)
 						)
 					},
 					onClick = {
@@ -739,8 +743,8 @@ private fun TimetableItemDetailsDialogPage(
 						AnimatedVisibility(visible = dialogError != null) {
 							Text(
 								modifier = Modifier.padding(
-									horizontal = 16.dp,
-									vertical = 4.dp
+									horizontal = Spacing.l,
+									vertical = Spacing.xs
 								),
 								color = MaterialTheme.colorScheme.error,
 								style = MaterialTheme.typography.bodyMedium,
@@ -826,7 +830,7 @@ private fun MasterDataRepository.TimetableItemDetailsDialogElement(
 			headlineContent = {
 				Row(
 					modifier = Modifier.horizontalScroll(rememberScrollState()),
-					horizontalArrangement = Arrangement.spacedBy(8.dp)
+					horizontalArrangement = Arrangement.spacedBy(Spacing.s)
 				) {
 					elements.forEach { element ->
 						Text(
@@ -836,7 +840,7 @@ private fun MasterDataRepository.TimetableItemDetailsDialogElement(
 								.clickable {
 									onElementClick(element)
 								}
-								.padding(8.dp)
+								.padding(Spacing.s)
 						)
 
 						if (element.id != element.orgId)
@@ -851,7 +855,7 @@ private fun MasterDataRepository.TimetableItemDetailsDialogElement(
 										.clickable {
 											onElementClick(orgElement)
 										}
-										.padding(8.dp)
+										.padding(Spacing.s)
 								)
 							}
 					}

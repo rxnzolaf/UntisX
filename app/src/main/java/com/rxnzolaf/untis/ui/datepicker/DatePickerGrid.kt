@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.datepicker
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -38,7 +39,7 @@ fun DatePickerGrid(
 ) {
 	Column {
 		Row(
-			modifier = Modifier.padding(bottom = 8.dp)
+			modifier = Modifier.padding(bottom = Spacing.s)
 		) {
 			(1..WEEK_LENGTH).forEach {
 				DatePickerGridItem(

@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.common
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
@@ -87,5 +88,5 @@ fun ProfileSelectorAction(
 
 @Composable
 internal fun DropdownMenuDivider() {
-	Divider(modifier = Modifier.padding(vertical = 8.dp))
+	Divider(modifier = Modifier.padding(vertical = Spacing.s))
 }

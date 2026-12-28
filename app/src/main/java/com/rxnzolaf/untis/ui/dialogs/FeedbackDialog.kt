@@ -1,5 +1,7 @@
 package com.rxnzolaf.untis.ui.dialogs
 
+import com.rxnzolaf.untis.ui.theme.Spacing
+import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -90,10 +92,10 @@ fun FeedbackDialog(
 					horizontalArrangement = Arrangement.SpaceBetween,
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
+						.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s)
 				) {
 					Text(
-						text = "Feedback",
+						text = stringResource(R.string.feedback_title),
 						style = MaterialTheme.typography.headlineLarge
 					)
 
@@ -101,33 +103,33 @@ fun FeedbackDialog(
 						painter = painterResource(id = R.drawable.all_feedback),
 						modifier = Modifier
 							.size(72.dp)
-							.padding(start = 16.dp, end = 8.dp),
+							.padding(start = Spacing.l, end = Spacing.s),
 						contentDescription = null
 					)
 				}
 
 				Text(
-					text = "Please use this form to report any issues with the timetable display.",
+					text = stringResource(R.string.feedback_description),
 					modifier = Modifier
-						.padding(horizontal = 16.dp)
+						.padding(horizontal = Spacing.l)
 				)
 
 				OutlinedTextField(
 					value = feedbackText,
 					onValueChange = { feedbackText = it },
-					label = { Text("Your feedback") },
+					label = { Text(stringResource(R.string.feedback_field)) },
 					minLines = 4,
 					maxLines = 12,
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(horizontal = 16.dp, vertical = 16.dp)
+						.padding(horizontal = Spacing.l, vertical = Spacing.l)
 				)
 
 				LabeledCheckbox(
-					label = { Text(text = "Include screenshot") },
+					label = { Text(text = stringResource(R.string.feedback_screenshot)) },
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(horizontal = 16.dp),
+						.padding(horizontal = Spacing.l),
 					checked = screenshotState,
 					onCheckedChange = { screenshotState = it }
 				)
@@ -136,7 +138,7 @@ fun FeedbackDialog(
 					horizontalArrangement = Arrangement.End,
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(16.dp)
+						.padding(Spacing.l)
 						.bottomInsets()
 
 				) {
@@ -144,7 +146,7 @@ fun FeedbackDialog(
 						enabled = feedbackText.isNotBlank(),
 						onClick = { sendFeedback() }
 					) {
-						Text(text = "Send")
+						Text(text = stringResource(R.string.feedback_send))
 					}
 				}
 			}

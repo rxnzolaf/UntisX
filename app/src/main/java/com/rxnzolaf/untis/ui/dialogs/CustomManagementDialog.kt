@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.dialogs
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -92,7 +93,7 @@ fun CustomManagementDialog(
 					}
 				}
 
-				Spacer(modifier = Modifier.height(8.dp))
+				Spacer(modifier = Modifier.height(Spacing.s))
 
 				when (selectedTabIndex) {
 					0 -> CustomClassesSection(userId, userDao)
@@ -133,14 +134,14 @@ private fun CustomClassesSection(userId: Long, userDao: UserDao) {
 			Text("+ " + stringResource(R.string.all_add))
 		}
 
-		Spacer(modifier = Modifier.height(8.dp))
+		Spacer(modifier = Modifier.height(Spacing.s))
 
 		LazyColumn(modifier = Modifier.weight(1f)) {
 			items(classes) { item ->
 				Card(
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(vertical = 4.dp)
+						.padding(vertical = Spacing.xs)
 						.clickable {
 							editingItem = item
 							showEditor = true
@@ -148,7 +149,7 @@ private fun CustomClassesSection(userId: Long, userDao: UserDao) {
 				) {
 					Row(
 						modifier = Modifier
-							.padding(12.dp)
+							.padding(Spacing.m)
 							.fillMaxWidth(),
 						horizontalArrangement = Arrangement.SpaceBetween,
 						verticalAlignment = Alignment.CenterVertically
@@ -249,14 +250,14 @@ private fun CustomTeachersSection(userId: Long, userDao: UserDao) {
 			Text("+ " + stringResource(R.string.all_add))
 		}
 
-		Spacer(modifier = Modifier.height(8.dp))
+		Spacer(modifier = Modifier.height(Spacing.s))
 
 		LazyColumn(modifier = Modifier.weight(1f)) {
 			items(teachers) { item ->
 				Card(
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(vertical = 4.dp)
+						.padding(vertical = Spacing.xs)
 						.clickable {
 							editingItem = item
 							showEditor = true
@@ -264,7 +265,7 @@ private fun CustomTeachersSection(userId: Long, userDao: UserDao) {
 				) {
 					Row(
 						modifier = Modifier
-							.padding(12.dp)
+							.padding(Spacing.m)
 							.fillMaxWidth(),
 						horizontalArrangement = Arrangement.SpaceBetween,
 						verticalAlignment = Alignment.CenterVertically
@@ -301,7 +302,7 @@ private fun CustomTeachersSection(userId: Long, userDao: UserDao) {
 						singleLine = true,
 						modifier = Modifier.fillMaxWidth()
 					)
-					Spacer(modifier = Modifier.height(8.dp))
+					Spacer(modifier = Modifier.height(Spacing.s))
 					OutlinedTextField(
 						value = shortName,
 						onValueChange = { shortName = it },
@@ -382,14 +383,14 @@ private fun CustomRoomsSection(userId: Long, userDao: UserDao) {
 			Text("+ " + stringResource(R.string.all_add))
 		}
 
-		Spacer(modifier = Modifier.height(8.dp))
+		Spacer(modifier = Modifier.height(Spacing.s))
 
 		LazyColumn(modifier = Modifier.weight(1f)) {
 			items(rooms) { item ->
 				Card(
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(vertical = 4.dp)
+						.padding(vertical = Spacing.xs)
 						.clickable {
 							editingItem = item
 							showEditor = true
@@ -397,7 +398,7 @@ private fun CustomRoomsSection(userId: Long, userDao: UserDao) {
 				) {
 					Row(
 						modifier = Modifier
-							.padding(12.dp)
+							.padding(Spacing.m)
 							.fillMaxWidth(),
 						horizontalArrangement = Arrangement.SpaceBetween,
 						verticalAlignment = Alignment.CenterVertically
@@ -499,14 +500,14 @@ private fun CustomSubjectsSection(userId: Long, userDao: UserDao) {
 			Text("+ " + stringResource(R.string.all_add))
 		}
 
-		Spacer(modifier = Modifier.height(8.dp))
+		Spacer(modifier = Modifier.height(Spacing.s))
 
 		LazyColumn(modifier = Modifier.weight(1f)) {
 			items(subjects) { item ->
 				Card(
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(vertical = 4.dp)
+						.padding(vertical = Spacing.xs)
 						.clickable {
 							editingItem = item
 							showEditor = true
@@ -514,7 +515,7 @@ private fun CustomSubjectsSection(userId: Long, userDao: UserDao) {
 				) {
 					Row(
 						modifier = Modifier
-							.padding(12.dp)
+							.padding(Spacing.m)
 							.fillMaxWidth(),
 						horizontalArrangement = Arrangement.SpaceBetween,
 						verticalAlignment = Alignment.CenterVertically
@@ -527,7 +528,7 @@ private fun CustomSubjectsSection(userId: Long, userDao: UserDao) {
 									.clip(CircleShape)
 									.background(itemColor)
 							)
-							Spacer(modifier = Modifier.size(8.dp))
+							Spacer(modifier = Modifier.size(Spacing.s))
 							Column {
 								Text(text = item.name, fontWeight = FontWeight.Bold)
 								if (item.shortName.isNotBlank()) {
@@ -562,7 +563,7 @@ private fun CustomSubjectsSection(userId: Long, userDao: UserDao) {
 						singleLine = true,
 						modifier = Modifier.fillMaxWidth()
 					)
-					Spacer(modifier = Modifier.height(8.dp))
+					Spacer(modifier = Modifier.height(Spacing.s))
 					OutlinedTextField(
 						value = shortName,
 						onValueChange = { shortName = it },
@@ -570,12 +571,12 @@ private fun CustomSubjectsSection(userId: Long, userDao: UserDao) {
 						singleLine = true,
 						modifier = Modifier.fillMaxWidth()
 					)
-					Spacer(modifier = Modifier.height(8.dp))
+					Spacer(modifier = Modifier.height(Spacing.s))
 					Text(stringResource(R.string.custom_color), style = MaterialTheme.typography.bodySmall)
 					Row(
 						modifier = Modifier
 							.fillMaxWidth()
-							.padding(top = 4.dp),
+							.padding(top = Spacing.xs),
 						horizontalArrangement = Arrangement.SpaceBetween
 					) {
 						defaultCustomColors.forEach { hex ->

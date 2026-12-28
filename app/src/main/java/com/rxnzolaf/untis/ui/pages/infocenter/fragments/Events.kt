@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.infocenter.fragments
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +42,7 @@ fun InfoCenterEvents(uiState: EventsUiState) {
 				Text(
 					text = stringResource(R.string.infocenter_exams),
 					style = MaterialTheme.typography.labelLarge,
-					modifier = Modifier.padding(bottom = 8.dp)
+					modifier = Modifier.padding(bottom = Spacing.s)
 				)
 			}
 
@@ -69,7 +70,7 @@ fun InfoCenterEvents(uiState: EventsUiState) {
 				Text(
 					text = stringResource(R.string.infocenter_homework),
 					style = MaterialTheme.typography.labelLarge,
-					modifier = Modifier.padding(top = 24.dp, bottom = 8.dp)
+					modifier = Modifier.padding(top = Spacing.xl, bottom = Spacing.s)
 				)
 			}
 

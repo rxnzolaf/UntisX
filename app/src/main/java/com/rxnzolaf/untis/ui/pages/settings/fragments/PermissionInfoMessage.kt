@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.settings.fragments
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import android.app.AlarmManager
 import android.app.NotificationManager
 import android.content.Context
@@ -57,7 +58,7 @@ private fun PermissionInfoMessage(
 		MessageBubble(
 			modifier = Modifier
 				.fillMaxWidth()
-				.padding(horizontal = 16.dp, vertical = 8.dp)
+				.padding(horizontal = Spacing.l, vertical = Spacing.s)
 				.clickable { launcher.launch(requestPermissionIntent) },
 			icon = {
 				Icon(

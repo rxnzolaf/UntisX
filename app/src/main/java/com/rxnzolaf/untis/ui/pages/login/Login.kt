@@ -1,5 +1,10 @@
 package com.rxnzolaf.untis.ui.pages.login
 
+import com.rxnzolaf.untis.ui.theme.Sizes
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.Arrangement
@@ -102,12 +107,15 @@ fun Login(
 			modifier = Modifier
 				.padding(innerPadding)
 				.fillMaxSize()
+				.wrapContentWidth()
+				.widthIn(max = Sizes.contentMaxWidth)
 		) {
 			if (!viewModel.searchMode) Column(
 				verticalArrangement = Arrangement.Center,
 				modifier = Modifier
 					.fillMaxWidth()
 					.weight(1f)
+					.verticalScroll(rememberScrollState())
 			) {
 				Icon(
 					painter = painterResource(id = R.drawable.app_icon),

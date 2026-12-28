@@ -1,6 +1,7 @@
 package com.rxnzolaf.untis.ui.dialogs
 
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,7 +41,7 @@ fun AttachmentsDialog(
 
 	BasicAlertDialog(onDismissRequest = onDismiss) {
 		Surface(
-			modifier = Modifier.padding(vertical = 24.dp),
+			modifier = Modifier.padding(vertical = Spacing.xl),
 			shape = AlertDialogDefaults.shape,
 			color = AlertDialogDefaults.containerColor,
 			tonalElevation = AlertDialogDefaults.TonalElevation
@@ -49,8 +50,8 @@ fun AttachmentsDialog(
 				ProvideTextStyle(value = MaterialTheme.typography.headlineSmall) {
 					Box(
 						Modifier
-							.padding(top = 24.dp, bottom = 16.dp)
-							.padding(horizontal = 24.dp)
+							.padding(top = Spacing.xl, bottom = Spacing.l)
+							.padding(horizontal = Spacing.xl)
 					) {
 						Text(text = stringResource(id = R.string.infocenter_messages_attachments))
 					}
@@ -73,7 +74,7 @@ fun AttachmentsDialog(
 								.clickable {
 									uriHandler.openUri(it.url)
 								}
-								.padding(horizontal = 8.dp)
+								.padding(horizontal = Spacing.s)
 						)
 					}
 				}
@@ -81,8 +82,8 @@ fun AttachmentsDialog(
 				TextButton(
 					modifier = Modifier
 						.align(Alignment.End)
-						.padding(top = 16.dp, bottom = 24.dp)
-						.padding(horizontal = 24.dp),
+						.padding(top = Spacing.l, bottom = Spacing.xl)
+						.padding(horizontal = Spacing.xl),
 					onClick = onDismiss
 				) {
 					Text(text = stringResource(id = R.string.all_close))

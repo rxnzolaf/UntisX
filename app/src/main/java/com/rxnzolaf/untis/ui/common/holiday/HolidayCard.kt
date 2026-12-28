@@ -1,5 +1,9 @@
 package com.rxnzolaf.untis.ui.common.holiday
 
+import com.rxnzolaf.untis.ui.theme.Spacing
+import com.rxnzolaf.untis.ui.theme.readableOn
+import com.rxnzolaf.untis.ui.theme.ThemeKind
+import com.rxnzolaf.untis.ui.theme.LocalUntisTheme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,39 +48,17 @@ fun HolidayCard(
 	isCompact: Boolean = false,
 	onShowGridAnyway: (() -> Unit)? = null
 ) {
-	val isDark = isSystemInDarkTheme()
-
-	// Theme color customization (Standard / Gaming / Legacy)
-	val isGamingTheme = MaterialTheme.colorScheme.primary == Color(0xFF7C4DFF) || MaterialTheme.colorScheme.surface == Color(0xFF120B22)
-	val isLegacyTheme = MaterialTheme.colorScheme.primary == Color(0xFF1976D2)
-
-	val cardBgColor = when {
-		isGamingTheme -> Color(0xFF1E1035)
-		isLegacyTheme -> if (isDark) Color(0xFF263238) else Color(0xFFF5F5F5)
-		else -> MaterialTheme.colorScheme.surfaceContainerHigh
+	val theme = LocalUntisTheme.current.kind
+	val colors = MaterialTheme.colorScheme
+	val cardBgColor = colors.surfaceContainerHigh
+	val accentColor = when (theme) {
+		ThemeKind.GAMING -> colors.tertiary
+		ThemeKind.LEGACY -> colors.onPrimaryContainer
+		ThemeKind.STANDARD -> colors.primary
 	}
-
-	val accentColor = when {
-		isGamingTheme -> Color(0xFF00E5FF)
-		isLegacyTheme -> Color(0xFFFF9800)
-		else -> MaterialTheme.colorScheme.primary
-	}
-
-	val secondaryAccent = when {
-		isGamingTheme -> Color(0xFFFF007F)
-		isLegacyTheme -> Color(0xFF4CAF50)
-		else -> MaterialTheme.colorScheme.tertiary
-	}
-
-	val textColor = when {
-		isGamingTheme -> Color.White
-		else -> MaterialTheme.colorScheme.onSurface
-	}
-
-	val subtextColor = when {
-		isGamingTheme -> Color(0xFFB388FF)
-		else -> MaterialTheme.colorScheme.onSurfaceVariant
-	}
+	val secondaryAccent = if (theme == ThemeKind.STANDARD) colors.tertiary else colors.secondary
+	val textColor = colors.onSurface
+	val subtextColor = colors.onSurfaceVariant
 
 	val motifEmoji = when (holidayInfo.motif) {
 		HolidayMotif.WINTER -> "❄️"
@@ -133,18 +115,18 @@ fun HolidayCard(
 	}
 
 	Card(
-		shape = RoundedCornerShape(20.dp),
+		shape = MaterialTheme.shapes.large,
 		colors = CardDefaults.cardColors(containerColor = cardBgColor),
 		modifier = modifier
 			.fillMaxWidth()
-			.padding(12.dp)
+			.padding(Spacing.m)
 			.semantics { contentDescription = "${holidayInfo.name}, $subtitleText" }
 	) {
 		if (isCompact) {
 			Column(
 				modifier = Modifier
 					.fillMaxWidth()
-					.padding(12.dp)
+					.padding(Spacing.m)
 			) {
 				Row(
 					verticalAlignment = Alignment.CenterVertically,
@@ -156,7 +138,7 @@ fun HolidayCard(
 						primaryColor = secondaryAccent,
 						size = 44.dp
 					)
-					Spacer(modifier = Modifier.width(12.dp))
+					Spacer(modifier = Modifier.width(Spacing.m))
 					Column(modifier = Modifier.weight(1f)) {
 						Text(
 							text = "${holidayInfo.name} $motifEmoji",
@@ -174,18 +156,19 @@ fun HolidayCard(
 							color = subtextColor
 						)
 					}
-					onShowGridAnyway?.let { onClick ->
-						OutlinedButton(
-							onClick = onClick,
-							modifier = Modifier.padding(start = 8.dp)
-						) {
-							Text(text = stringResource(R.string.holiday_show_grid_anyway), fontSize = 11.sp)
-						}
+				}
+
+				onShowGridAnyway?.let { onClick ->
+					OutlinedButton(
+						onClick = onClick,
+						modifier = Modifier.align(Alignment.End)
+					) {
+						Text(text = stringResource(R.string.holiday_show_grid_anyway))
 					}
 				}
 
 				progress?.let { p ->
-					Spacer(modifier = Modifier.height(8.dp))
+					Spacer(modifier = Modifier.height(Spacing.s))
 					Row(
 						modifier = Modifier.fillMaxWidth(),
 						horizontalArrangement = Arrangement.SpaceBetween
@@ -201,7 +184,7 @@ fun HolidayCard(
 							color = subtextColor
 						)
 					}
-					Spacer(modifier = Modifier.height(4.dp))
+					Spacer(modifier = Modifier.height(Spacing.xs))
 					LinearProgressIndicator(
 						progress = { p },
 						color = accentColor,
@@ -218,7 +201,7 @@ fun HolidayCard(
 				horizontalAlignment = Alignment.CenterHorizontally,
 				modifier = Modifier
 					.fillMaxWidth()
-					.padding(24.dp)
+					.padding(Spacing.xl)
 			) {
 				HolidayIllustration(
 					motif = holidayInfo.motif,
@@ -227,7 +210,7 @@ fun HolidayCard(
 					size = 120.dp
 				)
 
-				Spacer(modifier = Modifier.height(16.dp))
+				Spacer(modifier = Modifier.height(Spacing.l))
 
 				Text(
 					text = "${holidayInfo.name} $motifEmoji",
@@ -236,7 +219,7 @@ fun HolidayCard(
 					textAlign = TextAlign.Center
 				)
 
-				Spacer(modifier = Modifier.height(8.dp))
+				Spacer(modifier = Modifier.height(Spacing.s))
 
 				Text(
 					text = subtitleText,
@@ -245,7 +228,7 @@ fun HolidayCard(
 					textAlign = TextAlign.Center
 				)
 
-				Spacer(modifier = Modifier.height(4.dp))
+				Spacer(modifier = Modifier.height(Spacing.xs))
 
 				Text(
 					text = firstSchoolDayText,
@@ -255,7 +238,7 @@ fun HolidayCard(
 				)
 
 				progress?.let { p ->
-					Spacer(modifier = Modifier.height(16.dp))
+					Spacer(modifier = Modifier.height(Spacing.l))
 
 					Row(
 						modifier = Modifier.fillMaxWidth(),
@@ -272,7 +255,7 @@ fun HolidayCard(
 							color = subtextColor
 						)
 					}
-					Spacer(modifier = Modifier.height(4.dp))
+					Spacer(modifier = Modifier.height(Spacing.xs))
 					LinearProgressIndicator(
 						progress = { p },
 						color = accentColor,
@@ -284,7 +267,7 @@ fun HolidayCard(
 					)
 				}
 
-				Spacer(modifier = Modifier.height(12.dp))
+				Spacer(modifier = Modifier.height(Spacing.m))
 
 				Text(
 					text = stringResource(quoteRes),
@@ -294,12 +277,12 @@ fun HolidayCard(
 				)
 
 				onShowGridAnyway?.let { onClick ->
-					Spacer(modifier = Modifier.height(16.dp))
+					Spacer(modifier = Modifier.height(Spacing.l))
 					Button(
 						onClick = onClick,
 						colors = ButtonDefaults.buttonColors(
 							containerColor = accentColor,
-							contentColor = if (isGamingTheme) Color.Black else MaterialTheme.colorScheme.onPrimary
+							contentColor = readableOn(colors.onPrimary, accentColor)
 						)
 					) {
 						Text(text = stringResource(R.string.holiday_show_grid_anyway))

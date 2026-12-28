@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.weekview
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.VectorConverter
@@ -140,7 +141,7 @@ fun WeekViewPullRefreshIndicator(
 				text = "Refresh",
 				color = contentColor,
 				fontWeight = FontWeight.Bold,
-				modifier = Modifier.padding(start = 8.dp)
+				modifier = Modifier.padding(start = Spacing.s)
 			)
 		}
 

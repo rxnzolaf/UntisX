@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.dialogs
 
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
@@ -131,7 +132,7 @@ fun ElementPickerDialogFullscreen(
 									singleLine = true,
 									visualTransformation = VisualTransformation.None,
 									interactionSource = remember { MutableInteractionSource() },
-									placeholder = { Text("Search") },
+									placeholder = { Text(stringResource(R.string.element_picker_search)) },
 									contentPadding = PaddingValues(horizontal = 0.dp),
 									colors = TextFieldDefaults.colors(
 										focusedContainerColor = Color.Transparent,
@@ -171,7 +172,7 @@ fun ElementPickerDialogFullscreen(
 						IconButton(onClick = { onDismiss(false) }) {
 							Icon(
 								imageVector = Icons.Outlined.Close,
-								contentDescription = "TODO"
+								contentDescription = stringResource(R.string.all_close)
 							)
 						}
 				},
@@ -180,7 +181,7 @@ fun ElementPickerDialogFullscreen(
 						IconButton(onClick = { showSearch = true }) {
 							Icon(
 								imageVector = Icons.Outlined.Search,
-								contentDescription = "TODO"
+								contentDescription = stringResource(R.string.element_picker_search)
 							)
 						}
 					}
@@ -194,7 +195,7 @@ fun ElementPickerDialogFullscreen(
 						}) {
 							Icon(
 								imageVector = Icons.Outlined.Check,
-								contentDescription = "TODO"
+								contentDescription = stringResource(R.string.element_picker_confirm)
 							)
 						}
 					}
@@ -271,7 +272,7 @@ fun ElementPickerDialog(
 
 	Dialog(onDismissRequest = { onDismiss(false) }) {
 		Surface(
-			modifier = Modifier.padding(vertical = 24.dp),
+			modifier = Modifier.padding(vertical = Spacing.xl),
 			shape = AlertDialogDefaults.shape,
 			color = AlertDialogDefaults.containerColor,
 			tonalElevation = AlertDialogDefaults.TonalElevation
@@ -281,8 +282,8 @@ fun ElementPickerDialog(
 					ProvideTextStyle(value = MaterialTheme.typography.headlineSmall) {
 						Box(
 							Modifier
-								.padding(top = 24.dp, bottom = 16.dp)
-								.padding(horizontal = 24.dp)
+								.padding(top = Spacing.xl, bottom = Spacing.l)
+								.padding(horizontal = Spacing.xl)
 						) {
 							title()
 						}
@@ -298,7 +299,7 @@ fun ElementPickerDialog(
 					modifier = Modifier
 						.fillMaxWidth()
 						.weight(1f)
-						.padding(horizontal = 24.dp)
+						.padding(horizontal = Spacing.xl)
 				)
 
 				if (!hideTypeSelection)
@@ -399,7 +400,7 @@ fun ElementPickerElements(
 					contentDescription = null,
 					modifier = Modifier
 						.size(96.dp)
-						.padding(bottom = 24.dp)
+						.padding(bottom = Spacing.xl)
 				)
 				Text(stringResource(R.string.elementpicker_timetable_select))
 			}
