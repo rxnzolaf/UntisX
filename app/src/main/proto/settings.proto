@@ -62,7 +62,7 @@ message UserSettings {
   string timetableRange = 30;
   bool timetableRangeIndexReset = 31;
   uint32 timetableItemPadding = 33 [default = 2];
-  uint32 timetableItemCornerRadius = 34 [default = 4];
+  uint32 timetableItemCornerRadius = 34 [default = 8];
   bool timetableCenteredLessonInfo = 35 [default = true];
   bool timetableBoldLessonName = 36 [default = true];
   uint32 timetableLessonNameFontSize = 37 [default = 16];
