@@ -509,4 +509,6 @@
 	<string name="custom_holidays_error_name_empty">Holiday name cannot be empty</string>
 	<string name="custom_holidays_error_date_range">End date cannot be before start date</string>
 	<string name="custom_holidays_error_date_format">Invalid date format (YYYY-MM-DD)</string>
+    <string name="all_status_cancelled">Cancelled</string>
+    <string name="all_status_irregular">Substitution</string>
 </resources>

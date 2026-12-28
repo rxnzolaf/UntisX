@@ -1,9 +1,6 @@
 package com.rxnzolaf.untis.mappers
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.core.graphics.toColorInt
 import com.sapuseven.untis.api.model.untis.enumeration.ElementType
 import com.sapuseven.untis.api.model.untis.enumeration.PeriodState
@@ -18,6 +15,7 @@ import com.rxnzolaf.untis.helpers.BuildConfigFieldsProvider
 import com.rxnzolaf.untis.models.PeriodItem
 import com.rxnzolaf.untis.ui.weekview.Event
 import com.rxnzolaf.untis.ui.weekview.EventStyle
+import com.rxnzolaf.untis.ui.weekview.LessonStatus
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import java.time.DayOfWeek
@@ -105,7 +103,13 @@ class TimetableMapper @Inject constructor(
 				eventStyle = getColorScheme(userSettings, periodItem),
 				start = period.startDateTime,
 				end = period.endDateTime,
-				data = periodItem
+				data = periodItem,
+				status = when {
+					periodItem.isCancelled() -> LessonStatus.CANCELLED
+					periodItem.isExam() -> LessonStatus.EXAM
+					periodItem.isIrregular() -> LessonStatus.IRREGULAR
+					else -> null
+				}
 			)
 		}
 	}
@@ -150,76 +154,28 @@ class TimetableMapper @Inject constructor(
 				legacyFallbackPalette[paletteIndex]
 			}
 
-			val legacyBadge = when {
-				isCancelled -> "Entfall"
-				isExam -> "Test"
-				isIrregular -> "Sub"
-				else -> null
-			}
-
-			val legacyBadgeBg = when {
-				isCancelled -> Color(0xFFE5483B)
-				isExam -> Color(0xFFE5483B)
-				isIrregular -> Color(0xFF4AA3DF)
-				else -> null
-			}
-
-			val legacyTextColor = if (
-				androidx.core.graphics.ColorUtils.calculateContrast(Color.White.toArgb(), color.toArgb()) >= 4.5
-			) Color.White else Color(0xFF2B2F33)
-
 			return EventStyle.Custom(
 				color = if (isCancelled) color.copy(alpha = 0.55f) else color,
-				textStyle = TextStyle(
-					color = legacyTextColor,
-					textDecoration = if (isCancelled) TextDecoration.LineThrough else TextDecoration.None
-				),
-				border = null,
-				badge = legacyBadge,
-				badgeBg = legacyBadgeBg
+				textColor = Color.White
 			)
-		}
-
-		val border = when {
-			isCancelled -> Color(0xFFFF4D6D) // neon red
-			isExam -> Color(0xFFD946EF)     // neon magenta
-			isIrregular -> Color(0xFF22D3EE)  // neon cyan
-			else -> null
-		}
-
-		val badge = when {
-			isCancelled -> "Entfall"
-			isExam -> "Test"
-			isIrregular -> "Sub"
-			else -> null
-		}
-
-		val badgeBg = when {
-			isCancelled -> Color(0xFFFF4D6D)
-			isExam -> Color(0xFFD946EF)
-			isIrregular -> Color(0xFF22D3EE)
-			else -> null
 		}
 
 		val defaultColor = EventStyle.Custom(
 			color = Color((subjectEntity?.backColor ?: periodItem.originalPeriod.backColor).toColorInt()),
-			textStyle = TextStyle(color = Color((subjectEntity?.foreColor ?: periodItem.originalPeriod.foreColor).toColorInt())),
-			border = border,
-			badge = badge,
-			badgeBg = badgeBg
+			textColor = Color((subjectEntity?.foreColor ?: periodItem.originalPeriod.foreColor).toColorInt())
 		)
 
 		val regularColor = EventStyle.Custom(Color(backgroundRegular)).withDefault(hasBackgroundRegular(), EventStyle.ThemePrimary)
-		val examColor = EventStyle.Custom(Color(backgroundExam), border = Color(0xFFD946EF), badge = "Test", badgeBg = Color(0xFFD946EF)).withDefault(hasBackgroundExam(), EventStyle.ThemeError)
-		val cancelledColor = EventStyle.Custom(Color(backgroundCancelled), border = Color(0xFFFF4D6D), badge = "Entfall", badgeBg = Color(0xFFFF4D6D)).withDefault(hasBackgroundCancelled(), EventStyle.ThemeTertiary)
-		val irregularColor = EventStyle.Custom(Color(backgroundIrregular), border = Color(0xFF22D3EE), badge = "Sub", badgeBg = Color(0xFF22D3EE)).withDefault(hasBackgroundIrregular(), EventStyle.ThemeSecondary)
+		val examColor = EventStyle.Custom(Color(backgroundExam)).withDefault(hasBackgroundExam(), EventStyle.ThemeError)
+		val cancelledColor = EventStyle.Custom(Color(backgroundCancelled)).withDefault(hasBackgroundCancelled(), EventStyle.ThemeTertiary)
+		val irregularColor = EventStyle.Custom(Color(backgroundIrregular)).withDefault(hasBackgroundIrregular(), EventStyle.ThemeSecondary)
 
 		return when {
 			isExam -> if (schoolBackgroundList.contains("exam")) defaultColor else examColor
-			isCancelled -> (if (schoolBackgroundList.contains("cancelled")) defaultColor else cancelledColor)
+			isCancelled -> if (schoolBackgroundList.contains("cancelled")) defaultColor else cancelledColor
 			isIrregular -> if (schoolBackgroundList.contains("irregular")) defaultColor else irregularColor
 			else -> if (schoolBackgroundList.contains("regular")) defaultColor else regularColor
-		}.withTextStyle(TextStyle(textDecoration = if (periodItem.isCancelled()) TextDecoration.LineThrough else TextDecoration.None))
+		}
 	}
 
 	/**

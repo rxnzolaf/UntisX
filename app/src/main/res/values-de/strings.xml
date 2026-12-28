@@ -487,4 +487,6 @@
     <string name="custom_holidays_error_name_empty">Ferienbezeichnung darf nicht leer sein</string>
     <string name="custom_holidays_error_date_range">Enddatum darf nicht vor dem Startdatum liegen</string>
     <string name="custom_holidays_error_date_format">Ungültiges Datumsformat (JJJJ-MM-TT)</string>
+    <string name="all_status_cancelled">Entfall</string>
+    <string name="all_status_irregular">Vertretung</string>
 </resources>

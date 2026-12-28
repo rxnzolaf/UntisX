@@ -1,7 +1,6 @@
 package com.rxnzolaf.untis.ui.weekview
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +12,28 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.Icon
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.TextUnit
+import com.rxnzolaf.untis.R
+import com.rxnzolaf.untis.ui.theme.LocalUntisTheme
+import com.rxnzolaf.untis.ui.theme.Sizes
+import com.rxnzolaf.untis.ui.theme.readableOn
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,7 +44,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -34,7 +54,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.ColorUtils
 import com.rxnzolaf.untis.ui.common.ifNotNull
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -42,53 +61,28 @@ import java.time.ZoneId
 
 sealed class EventStyle(
 	private val colorForScheme: (ColorScheme) -> Color,
-	private val textStyleForScheme: (ColorScheme) -> TextStyle,
-	private var textStyleOverride: TextStyle? = null,
-	val borderColor: Color? = null,
-	val badgeText: String? = null,
-	val badgeColor: Color? = null
+	private val textColorForScheme: (ColorScheme) -> Color,
 ) {
-	object Transparent : EventStyle({ Color.Transparent }, { TextStyle(color = it.onSurface) })
-	object ThemePrimary : EventStyle({ it.primary }, { TextStyle(color = it.onPrimary) })
-	object ThemeSecondary : EventStyle({ it.secondary }, { TextStyle(color = it.onSecondary) })
-	object ThemeTertiary : EventStyle({ it.tertiary }, { TextStyle(color = it.onTertiary) })
-	object ThemeError : EventStyle({ it.error }, { TextStyle(color = it.onError) })
+	object Transparent : EventStyle({ Color.Transparent }, { it.onSurface })
+	object ThemePrimary : EventStyle({ it.primary }, { it.onPrimary })
+	object ThemeSecondary : EventStyle({ it.secondary }, { it.onSecondary })
+	object ThemeTertiary : EventStyle({ it.tertiary }, { it.onTertiary })
+	object ThemeError : EventStyle({ it.error }, { it.onError })
 
+	/** @param textColor preferred text color, replaced if it isn't readable on [color] */
 	data class Custom(
 		val color: Color,
-		val textStyle: TextStyle? = null,
-		val border: Color? = null,
-		val badge: String? = null,
-		val badgeBg: Color? = null
-	) : EventStyle(
-		colorForScheme = { color },
-		textStyleForScheme = {
-			textStyle ?: TextStyle(
-				color = if (
-					ColorUtils.calculateContrast(Color.Black.toArgb(), color.toArgb()) >
-					ColorUtils.calculateContrast(Color.White.toArgb(), color.toArgb())
-				) Color.Black else Color.White
-			)
-		},
-		borderColor = border,
-		badgeText = badge,
-		badgeColor = badgeBg
-	)
-
-	fun withTextStyle(textStyle: TextStyle): EventStyle {
-		textStyleOverride = textStyle
-		return this
-	}
+		val textColor: Color = Color.Unspecified
+	) : EventStyle({ color }, { textColor })
 
 	@Composable
 	fun color() = colorForScheme(MaterialTheme.colorScheme)
 
 	@Composable
-	fun pastColor() = color().copy(alpha = color().alpha * .7f)
-
-	@Composable
-	fun textStyle() = textStyleForScheme(MaterialTheme.colorScheme) + (textStyleOverride ?: TextStyle())
+	fun textColor() = textColorForScheme(MaterialTheme.colorScheme)
 }
+
+enum class LessonStatus { CANCELLED, EXAM, IRREGULAR }
 
 data class Event<T>(
 	var title: CharSequence,
@@ -97,7 +91,8 @@ data class Event<T>(
 	var eventStyle: EventStyle,
 	var start: LocalDateTime,
 	var end: LocalDateTime,
-	val data: T? = null
+	val data: T? = null,
+	val status: LessonStatus? = null
 ) {
 	var numSimultaneous: Int = 1 // relative width is determined by 1/x
 	var offsetSteps: Int = 0 // x-offset in multiples of width
@@ -121,31 +116,38 @@ fun <T> WeekViewEvent(
 ) {
 	val textMeasurer = rememberTextMeasurer()
 	val eventStyle = LocalWeekViewEventStyle.current
+	val theme = LocalUntisTheme.current
 	val outerPadding = eventStyle.padding.dp
-
-	val color = event.eventStyle.color()
-	val pastColor = event.eventStyle.pastColor()
-	val textStyle = event.eventStyle.textStyle()
+	val shape = RoundedCornerShape(eventStyle.cornerRadius.dp)
 
 	val isFullDayEvent = event.data == null
 
+	val color = event.eventStyle.color().compositeOver(MaterialTheme.colorScheme.background)
+	val textColor = readableOn(event.eventStyle.textColor(), color)
+	// Past lessons move away from the text color, so the contrast never gets worse
+	val pastColor = lerp(color, if (textColor.luminance() > .5f) Color.Black else Color.White, .3f)
+
+	val holidayColor = MaterialTheme.colorScheme.onSurfaceVariant
 	val holidayTextStyle = MaterialTheme.typography.bodyLarge + eventStyle.lessonNameStyle
 
-	Box(
+	val statusColor = when (event.status) {
+		LessonStatus.CANCELLED -> theme.status.cancelled
+		LessonStatus.EXAM -> theme.status.exam
+		LessonStatus.IRREGULAR -> theme.status.irregular
+		null -> Color.Transparent
+	}
+
+	BoxWithConstraints(
 		modifier = modifier
 			.fillMaxSize()
 			.padding(outerPadding)
-			.clip(RoundedCornerShape(eventStyle.cornerRadius.dp))
-			.ifNotNull(event.eventStyle.borderColor) { borderColor ->
-				border(width = 2.dp, color = borderColor, shape = RoundedCornerShape(eventStyle.cornerRadius.dp))
-			}
+			.clip(shape)
 			.drawBehind {
 				if (!isFullDayEvent) {
 					drawVerticalSplitRect(
 						pastColor,
 						color,
-						topLeft = Offset(-outerPadding.toPx(), -outerPadding.toPx()),
-						size = Size(size.width + outerPadding.toPx() * 2, size.height + outerPadding.toPx() * 2),
+						size = size,
 						division = ((currentTime.seconds() - event.start.seconds()).toFloat() /
 								(event.end.seconds() - event.start.seconds()).toFloat()).coerceIn(0f, 1f)
 					)
@@ -153,6 +155,31 @@ fun <T> WeekViewEvent(
 			}
 			.drawWithContent {
 				drawContent()
+
+				val stroke = Sizes.statusBorder.toPx()
+				val radius = CornerRadius(eventStyle.cornerRadius.dp.toPx())
+				when (event.status) {
+					LessonStatus.CANCELLED, LessonStatus.EXAM -> drawRoundRect(
+						color = statusColor,
+						topLeft = Offset(stroke / 2, stroke / 2),
+						size = Size(size.width - stroke, size.height - stroke),
+						cornerRadius = radius,
+						style = Stroke(
+							width = stroke,
+							pathEffect = if (event.status == LessonStatus.CANCELLED)
+								PathEffect.dashPathEffect(floatArrayOf(stroke * 3, stroke * 2))
+							else null
+						)
+					)
+
+					LessonStatus.IRREGULAR -> drawRect(
+						color = statusColor,
+						size = Size(Sizes.statusBar.toPx(), size.height)
+					)
+
+					null -> Unit
+				}
+
 				if (isFullDayEvent) {
 					val textSize = textMeasurer.measure(event.title.asAnnotatedString(), holidayTextStyle)
 
@@ -161,7 +188,7 @@ fun <T> WeekViewEvent(
 							drawText(
 								textMeasurer,
 								text = event.title.asAnnotatedString(),
-								style = holidayTextStyle + textStyle,
+								style = holidayTextStyle.copy(color = holidayColor),
 								overflow = TextOverflow.Visible,
 								softWrap = false
 							)
@@ -177,57 +204,99 @@ fun <T> WeekViewEvent(
 			.padding(horizontal = innerPadding)
 	) {
 		if (!isFullDayEvent) {
-			Text(
-				text = event.top.asAnnotatedString(),
-				style = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle,
+			val decoration =
+				if (event.status == LessonStatus.CANCELLED) TextDecoration.LineThrough else TextDecoration.None
+			val infoStyle = (MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle).copy(
+				color = textColor,
+				textDecoration = decoration,
 				textAlign = if (eventStyle.lessonInfoCentered) TextAlign.Center else TextAlign.Start,
-				maxLines = 1,
-				overflow = TextOverflow.Ellipsis,
-				modifier = Modifier
-					.fillMaxWidth()
-					.align(Alignment.TopCenter)
 			)
-
-			Text(
-				text = event.title.asAnnotatedString(),
-				style = MaterialTheme.typography.bodyLarge + eventStyle.lessonNameStyle + textStyle,
+			val titleStyle = (MaterialTheme.typography.bodyLarge + eventStyle.lessonNameStyle).copy(
+				color = textColor,
+				textDecoration = decoration,
 				textAlign = TextAlign.Center,
-				maxLines = 1,
-				overflow = TextOverflow.Ellipsis,
-				modifier = Modifier.align(Alignment.Center)
+				lineHeight = TextUnit.Unspecified,
 			)
 
-			Text(
-				text = event.bottom.asAnnotatedString(),
-				style = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle,
-				textAlign = if (eventStyle.lessonInfoCentered) TextAlign.Center else TextAlign.End,
-				maxLines = 1,
-				overflow = TextOverflow.Ellipsis,
+			// Small blocks (short lessons, large system font) drop the info lines before the subject
+			val infoLine = with(LocalDensity.current) { (infoStyle.fontSize.takeIf { it.isSp } ?: 12.sp).toDp() * 1.4f }
+			val showBottom = maxHeight >= infoLine * 3
+			val showTop = maxHeight >= infoLine * 4
+			val hasChip = event.status != null
+
+			Column(
+				horizontalAlignment = Alignment.CenterHorizontally,
 				modifier = Modifier
-					.fillMaxWidth()
-					.align(Alignment.BottomCenter)
-			)
-
-			event.eventStyle.badgeText?.let { badge ->
-				Box(
-					modifier = Modifier
-						.align(Alignment.TopEnd)
-						.padding(2.dp)
-						.background(
-							color = event.eventStyle.badgeColor ?: Color.Red,
-							shape = RoundedCornerShape(4.dp)
-						)
-						.padding(horizontal = 4.dp, vertical = 1.dp)
-				) {
+					.fillMaxSize()
+					.padding(start = if (event.status == LessonStatus.IRREGULAR) Sizes.statusBar else 0.dp)
+			) {
+				if (showTop)
 					Text(
-						text = badge,
-						style = MaterialTheme.typography.labelSmall.copy(
-							color = Color.White,
-							fontSize = 9.sp
+						text = event.top.asAnnotatedString(),
+						style = infoStyle,
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis,
+						modifier = Modifier
+							.fillMaxWidth()
+							.padding(end = if (hasChip) Sizes.statusChip else 0.dp)
+					)
+
+				Box(
+					contentAlignment = Alignment.Center,
+					modifier = Modifier
+						.weight(1f)
+						.fillMaxWidth()
+				) {
+					BasicText(
+						text = event.title.asAnnotatedString(),
+						style = titleStyle,
+						maxLines = if (showTop) 2 else 1,
+						overflow = TextOverflow.Ellipsis,
+						autoSize = TextAutoSize.StepBased(
+							minFontSize = 9.sp,
+							maxFontSize = titleStyle.fontSize.takeIf { it.isSp } ?: 16.sp,
+							stepSize = 1.sp
 						),
-						maxLines = 1
+						modifier = Modifier.fillMaxWidth()
 					)
 				}
+
+				if (showBottom)
+					Text(
+						text = event.bottom.asAnnotatedString(),
+						style = infoStyle.copy(
+							textAlign = if (eventStyle.lessonInfoCentered) TextAlign.Center else TextAlign.End
+						),
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis,
+						modifier = Modifier.fillMaxWidth()
+					)
+			}
+
+			event.status?.let { status ->
+				Icon(
+					painter = painterResource(
+						when (status) {
+							LessonStatus.CANCELLED -> R.drawable.all_cross
+							LessonStatus.EXAM -> R.drawable.infocenter_exam
+							LessonStatus.IRREGULAR -> R.drawable.all_swap
+						}
+					),
+					contentDescription = stringResource(
+						when (status) {
+							LessonStatus.CANCELLED -> R.string.all_status_cancelled
+							LessonStatus.EXAM -> R.string.all_exam
+							LessonStatus.IRREGULAR -> R.string.all_status_irregular
+						}
+					),
+					tint = readableOn(Color.White, statusColor),
+					modifier = Modifier
+						.align(Alignment.TopEnd)
+						.padding(top = Sizes.statusBorder)
+						.size(Sizes.statusChip)
+						.background(statusColor, CircleShape)
+						.padding(2.dp)
+				)
 			}
 		}
 	}

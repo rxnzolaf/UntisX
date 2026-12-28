@@ -18,7 +18,7 @@ data class WeekViewEventStyle(
 	companion object {
 		fun default(): WeekViewEventStyle = WeekViewEventStyle(
 			padding = 2,
-			cornerRadius = 4,
+			cornerRadius = 8,
 			lessonNameStyle = TextStyle.Default,
 			lessonInfoStyle = TextStyle.Default,
 			lessonInfoCentered = false,
@@ -26,7 +26,7 @@ data class WeekViewEventStyle(
 
 		fun default(typography: Typography): WeekViewEventStyle = WeekViewEventStyle(
 			padding = 2,
-			cornerRadius = 4,
+			cornerRadius = 8,
 			lessonNameStyle = typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
 			lessonInfoStyle = typography.bodySmall,
 			lessonInfoCentered = false,

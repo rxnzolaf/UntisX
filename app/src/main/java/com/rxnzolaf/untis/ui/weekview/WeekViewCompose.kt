@@ -2,6 +2,7 @@ package com.rxnzolaf.untis.ui.weekview
 
 import android.text.format.DateFormat
 import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -54,6 +55,8 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.takeOrElse
+import com.rxnzolaf.untis.ui.theme.Spacing
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerInputScope
@@ -113,32 +116,34 @@ fun WeekViewHeaderDay(
 	onClick: ((day: LocalDate) -> Unit)? = null
 ) {
 	val masterDataRepository = LocalMasterDataRepository.current
+	val contentColor =
+		if (isToday) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
 	Column(
-		modifier = Modifier
-			.padding(2.dp)
-			.clip(RoundedCornerShape(4.dp))
+		modifier = modifier
+			.fillMaxWidth()
+			.padding(Spacing.xs / 2)
+			.clip(MaterialTheme.shapes.small)
+			.background(if (isToday) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
 			.ifNotNull(onClick) {
 				clickable { it(day) }
 			}
-			.padding(2.dp)
+			.padding(vertical = Spacing.xs)
 	) {
 		Text(
 			text = masterDataRepository.getWeekdayDisplayShortName(day.dayOfWeek),
 			textAlign = TextAlign.Center,
-			style = MaterialTheme.typography.titleLarge,
+			style = MaterialTheme.typography.titleMedium,
 			maxLines = 1,
-			color = if (isToday) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-			modifier = modifier
-				.fillMaxWidth()
+			color = contentColor,
+			modifier = Modifier.fillMaxWidth()
 		)
 		Text(
 			text = dayDateFormat.format(day),
 			textAlign = TextAlign.Center,
-			style = MaterialTheme.typography.titleSmall,
+			style = MaterialTheme.typography.labelSmall,
 			maxLines = 1,
-			color = if (isToday) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-			modifier = modifier
-				.fillMaxWidth()
+			color = if (isToday) contentColor else MaterialTheme.colorScheme.onSurfaceVariant,
+			modifier = Modifier.fillMaxWidth()
 		)
 	}
 }
@@ -432,7 +437,9 @@ fun DrawScope.weekViewIndicator(
 			start = Offset(startDayIndex * dayWidth, yPos),
 			end = Offset((startDayIndex + 1) * dayWidth, yPos),
 			strokeWidth = indicatorWidth
-		)
+		).also {
+			drawCircle(indicatorColor, radius = indicatorWidth * 2, center = Offset(startDayIndex * dayWidth, yPos))
+		}
 }
 
 suspend fun PointerInputScope.detectZoomGesture(
@@ -491,7 +498,7 @@ fun <T> WeekViewContent(
 	indicatorColor: Color,
 	pastBackgroundColor: Color,
 	futureBackgroundColor: Color,
-	dividerColor: Color = MaterialTheme.colorScheme.outline,
+	dividerColor: Color = MaterialTheme.colorScheme.outlineVariant,
 	dividerWidth: Float = Stroke.HairlineWidth,
 	currentTime: LocalDateTime = LocalDateTime.now(),
 	eventContent: @Composable (event: Event<T>) -> Unit = { WeekViewEvent(event = it) }
@@ -789,7 +796,7 @@ fun <T> WeekViewCompose(
 							hourHeight = hourHeight * scale,
 							hourList = hourList,
 							dividerWidth = dividerWidth,
-							indicatorColor = (if (colorScheme == WeekViewColorScheme.default()) WeekViewColorScheme.default(MaterialTheme.colorScheme) else colorScheme).indicatorColor,
+							indicatorColor = colorScheme.indicatorColor.takeOrElse { MaterialTheme.colorScheme.error },
 							pastBackgroundColor = (if (colorScheme == WeekViewColorScheme.default()) WeekViewColorScheme.default(MaterialTheme.colorScheme) else colorScheme).pastBackgroundColor,
 							futureBackgroundColor = (if (colorScheme == WeekViewColorScheme.default()) WeekViewColorScheme.default(MaterialTheme.colorScheme) else colorScheme).futureBackgroundColor,
 							modifier = Modifier
@@ -860,7 +867,7 @@ data class WeekViewColorScheme(
 			return WeekViewColorScheme(
 				pastBackgroundColor = Color(0x20808080),
 				futureBackgroundColor = Color.Transparent,
-				indicatorColor = colorScheme.tertiary
+				indicatorColor = colorScheme.error
 			)
 		}
 	}

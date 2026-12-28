@@ -162,7 +162,7 @@ class TimetableViewModel @Inject constructor(
 				_weekViewColorScheme.value = WeekViewColorScheme(
 					pastBackgroundColor = Color(userSettings.backgroundPast),
 					futureBackgroundColor = Color(userSettings.backgroundFuture),
-					indicatorColor = Color(userSettings.marker),
+					indicatorColor = if (userSettings.hasMarker()) Color(userSettings.marker) else Color.Unspecified,
 				)
 				_weekViewEventStyle.value = WeekViewEventStyle(
 					padding = userSettings.timetableItemPadding,
