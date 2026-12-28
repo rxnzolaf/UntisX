@@ -163,15 +163,15 @@ fun contrastRatio(a: Color, b: Color): Float {
 }
 
 /**
- * Returns [preferred] if it has a contrast of at least 4.5:1 against all [backgrounds],
- * otherwise black or white, whichever is better readable on all of them.
+ * Returns [preferred] if it has a contrast of at least 4.5:1 against [background],
+ * otherwise black or white, whichever is better readable on it.
  */
-fun readableOn(preferred: Color, vararg backgrounds: Color): Color {
-	fun worst(color: Color) = backgrounds.minOf { contrastRatio(color.compositeOver(it), it) }
+fun readableOn(preferred: Color, background: Color): Color {
+	fun contrast(color: Color) = contrastRatio(color.compositeOver(background), background)
 
 	return when {
-		preferred != Color.Unspecified && worst(preferred) >= 4.5f -> preferred
-		worst(Color.Black) >= worst(Color.White) -> Color.Black
+		preferred != Color.Unspecified && contrast(preferred) >= 4.5f -> preferred
+		contrast(Color.Black) >= contrast(Color.White) -> Color.Black
 		else -> Color.White
 	}
 }

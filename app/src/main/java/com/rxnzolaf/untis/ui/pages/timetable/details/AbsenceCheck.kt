@@ -1,5 +1,6 @@
 package com.rxnzolaf.untis.ui.pages.timetable.details
 
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
