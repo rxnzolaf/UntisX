@@ -1,0 +1,52 @@
+# Builds the gms release APK and publishes it as a GitHub pre-release whenever a version tag is pushed.
+# Unlike deploy.yml this does not publish anywhere else (no Play Store, F-Droid or SSH upload).
+name: GitHub Release
+
+on:
+  push:
+    tags:
+      - '[0-9]*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    env:
+      KEYSTORE_ENCODED: ${{ secrets.KEYSTORE_ENCODED }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_DEBUG_PASSWORD: ${{ secrets.KEY_DEBUG_PASSWORD }}
+      KEY_RELEASE_PASSWORD: ${{ secrets.KEY_RELEASE_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Decode keystore
+        if: env.KEYSTORE_ENCODED != ''
+        run: echo "$KEYSTORE_ENCODED" | base64 --decode > app/BetterUntis.jks
+
+      - name: Test and assemble
+        run: bash ./gradlew testGmsDebugUnitTest assembleGmsRelease
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cp app/build/outputs/apk/gms/release/app-gms-release.apk "UntisX-$TAG.apk"
+          NOTES="UntisX $TAG"
+          if [ -z "$KEYSTORE_ENCODED" ]; then
+            NOTES="$NOTES - signed with a temporary debug key: uninstall any other version before installing."
+          fi
+          gh release create "$TAG" "UntisX-$TAG.apk" --prerelease --title "UntisX $TAG" --notes "$NOTES"
