@@ -1,4 +1,4 @@
-# Builds the gms release APK and publishes it as a GitHub pre-release whenever a version tag is pushed.
+# Builds the gms release APK and publishes it as a GitHub release whenever a version tag is pushed.
 # Unlike deploy.yml this does not publish anywhere else (no Play Store, F-Droid or SSH upload).
 name: GitHub Release
 
@@ -32,8 +32,15 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # Never publish a build signed with a throwaway debug key: users couldn't update it.
+      - name: Require signing secrets
+        run: |
+          if [ -z "$KEYSTORE_ENCODED" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_RELEASE_PASSWORD" ]; then
+            echo "::error::Set the secrets KEYSTORE_ENCODED, KEYSTORE_PASSWORD and KEY_RELEASE_PASSWORD"
+            exit 1
+          fi
+
       - name: Decode keystore
-        if: env.KEYSTORE_ENCODED != ''
         run: echo "$KEYSTORE_ENCODED" | base64 --decode > app/BetterUntis.jks
 
       - name: Test and assemble
@@ -45,8 +52,4 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           cp app/build/outputs/apk/gms/release/app-gms-release.apk "UntisX-$TAG.apk"
-          NOTES="UntisX $TAG"
-          if [ -z "$KEYSTORE_ENCODED" ]; then
-            NOTES="$NOTES - signed with a temporary debug key: uninstall any other version before installing."
-          fi
-          gh release create "$TAG" "UntisX-$TAG.apk" --prerelease --title "UntisX $TAG" --notes "$NOTES"
+          gh release create "$TAG" "UntisX-$TAG.apk" --latest --title "UntisX $TAG" --notes "UntisX $TAG"
